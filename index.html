@@ -1,55 +1,440 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tropa — прогноз клёва</title>
-  <meta name="description" content="Tropa — прогноз клёва для рыбаков. Скоро.">
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: #f4f1ea;
-      color: #37322a;
-      text-align: center;
-      padding: 24px;
-    }
-    .logo {
-      font-size: 44px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin: 0 0 8px;
-      color: #735022;
-    }
-    .sub {
-      font-size: 18px;
-      color: #837968;
-      margin: 0 0 40px;
-      font-weight: 600;
-    }
-    .card {
-      background: #fff;
-      border-radius: 16px;
-      padding: 28px 32px;
-      max-width: 480px;
-      box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 20px rgba(0,0,0,.05);
-    }
-    .card p { margin: 6px 0; font-size: 16px; line-height: 1.5; color: #4e463a; }
-    .card .soon { font-weight: 700; margin-bottom: 8px; color: #735022; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="/icons/ic_logo.png">
+<link rel="icon" type="image/svg+xml" href="/icons/ic_logo.svg">
+<title>Tropa — прогноз клёва по городам</title>
+<meta name="description" content="Tropa — прогноз клёва рыбы по городам: давление, ветер, температура и фаза луны для успешной рыбалки.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://tropa-nav.ru/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tropa — навигатор рыбака">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Tropa — прогноз клёва по городам">
+<meta property="og:description" content="Прогноз клёва рыбы по городам: давление, ветер, температура, фаза луны и активность рыбы. Без рекламы.">
+<meta property="og:url" content="https://tropa-nav.ru/">
+<meta property="og:image" content="https://tropa-nav.ru/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tropa — прогноз клёва рыбы по городам">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tropa — прогноз клёва по городам">
+<meta name="twitter:description" content="Прогноз клёва рыбы по городам: давление, ветер, фаза луны и активность рыбы. Без рекламы.">
+<meta name="twitter:image" content="https://tropa-nav.ru/assets/og-image.jpg">
+<link rel="stylesheet" href="/assets/styles.css?v=63">
+<style>
+  body { min-height: 100vh; }
+  .centered {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 20px 0;
+  }
+  .centered h1 { margin: 0 0 8px; }
+  .centered .headline-sub { max-width: 46ch; margin-bottom: 22px; }
+  .centered .region-chips { justify-content: center; }
+  .centered .crumbs { align-self: flex-start; text-align: left; margin-bottom: 28px; }
+  .seo-text {
+    max-width: none;
+    text-align: justify;
+    margin: 10px 0 22px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text);
+  }
+  .seo-text h2 {
+    font-size: 18px;
+    margin: 0 0 10px;
+    text-align: left;
+  }
+  .seo-text p { margin: 0 0 12px; }
+  .seo-text ul { text-align: justify; padding-left: 20px; margin: 0 0 14px; }
+  .seo-text li { margin-bottom: 8px; }
+  .seo-text strong { color: var(--accent-strong); }
+  .city-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: min(340px, 100%);
+    margin-top: 6px;
+  }
+  .city-menu a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 13px 16px;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .city-menu a:hover { background: var(--chip-hover-bg); border-color: var(--accent); color: var(--chip-hover-color); }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Tropa — прогноз клёва",
+  "url": "https://tropa-nav.ru/",
+  "description": "Прогноз клёва рыбы по городам: давление, ветер, температура и фаза луны.",
+  "inLanguage": "ru-RU",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://tropa-nav.ru/{search_term_string}/",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<script src="/assets/cookie-consent.js?v=2"></script>
 </head>
 <body>
-  <h1 class="logo">Tropa</h1>
-  <p class="sub">прогноз клёва</p>
-  <div class="card">
-    <p class="soon">Скоро здесь будет прогноз клёва и навигация</p>
-    <p>Точный прогноз по городам, давление, ветер и фаза луны для успешной рыбалки.</p>
+<div class="wrap">
+
+  <!-- Верхняя панель: меню слева, переключатель темы справа -->
+  <div class="topbar">
+    <div class="menu-box">
+      <input type="checkbox" id="menu" class="menu-toggle">
+      <label for="menu" class="menu-btn"><img class="menu-btn-icon" src="/icons/ic_list.svg?v=2" alt="" aria-hidden="true"><span>Города и водоёмы</span></label>
+      <nav class="menu">
+        <div class="menu-search">
+          <img class="menu-search-icon" src="/icons/ic_search.svg?v=2" alt="" aria-hidden="true">
+          <input type="text" class="menu-search-input" id="citySearch" placeholder="Поиск" autocomplete="off" aria-label="Поиск">
+          <button type="button" class="menu-search-clear" id="citySearchClear" aria-label="Очистить поиск" hidden>
+            <img src="/icons/ic_close.svg?v=2" alt="" aria-hidden="true">
+          </button>
+        </div>
+        <div class="menu-divider"></div>
+        <div class="menu-list">
+          <a href="/prognozy/abakan-i-khakasiya/">Абакан</a>
+<a href="/prognozy/arkhangelsk-i-oblast/">Архангельск</a>
+<a href="/prognozy/astrakhan-i-oblast/">Астрахань</a>
+<a class="menu-subcity" href="/prognozy/akhtubinsk/">Ахтубинск</a>
+<a class="menu-subcity" href="/prognozy/kharabali/">Харабали</a>
+<a href="/prognozy/barnaul-i-altayskiy-kray/">Барнаул</a>
+<a href="/prognozy/belgorod-i-oblast/">Белгород</a>
+<a href="/prognozy/bryansk-i-oblast/">Брянск</a>
+<a href="/prognozy/velikiy-novgorod-i-oblast/">Великий Новгород</a>
+<a class="menu-subcity" href="/prognozy/ozero-ilmen/">Озеро Ильмень</a>
+<a href="/prognozy/vladivostok-i-primorskiy-kray/">Владивосток</a>
+<a href="/prognozy/vladikavkaz-i-severnaya-osetiya/">Владикавказ</a>
+<a href="/prognozy/volgograd-i-oblast/">Волгоград</a>
+<a class="menu-subcity" href="/prognozy/volzhskiy/">Волжский</a>
+<a class="menu-subcity" href="/prognozy/volgogradskoe-vodokhranilishche/">Волгоградское водохранилище</a>
+<a class="menu-subcity" href="/prognozy/tsimlyanskoe-vodokhranilishche/">Цимлянское водохранилище</a>
+<a href="/prognozy/vologda-i-oblast/">Вологда</a>
+<a class="menu-subcity" href="/prognozy/cherepovets/">Череповец</a>
+<a href="/prognozy/voronezh-i-oblast/">Воронеж</a>
+<a href="/prognozy/ekaterinburg-i-oblast/">Екатеринбург</a>
+<a class="menu-subcity" href="/prognozy/nizhniy-tagil/">Нижний Тагил</a>
+<a href="/prognozy/ivanovo-i-oblast/">Иваново</a>
+<a href="/prognozy/izhevsk-i-udmurtiya/">Ижевск</a>
+<a href="/prognozy/irkutsk-i-oblast/">Иркутск</a>
+<a class="menu-subcity" href="/prognozy/bratsk/">Братск</a>
+<a class="menu-subcity" href="/prognozy/ozero-baykal/">Озеро Байкал</a>
+<a href="/prognozy/kazan-i-tatarstan/">Казань</a>
+<a class="menu-subcity" href="/prognozy/naberezhnye-chelny/">Набережные Челны</a>
+<a href="/prognozy/kaliningrad-i-oblast/">Калининград</a>
+<a href="/prognozy/kaluga-i-oblast/">Калуга</a>
+<a href="/prognozy/kemerovo-i-oblast/">Кемерово</a>
+<a class="menu-subcity" href="/prognozy/novokuznetsk/">Новокузнецк</a>
+<a href="/prognozy/kirov-i-oblast/">Киров</a>
+<a href="/prognozy/kostroma-i-oblast/">Кострома</a>
+<a href="/prognozy/krasnodar-i-kray/">Краснодар</a>
+<a class="menu-subcity" href="/prognozy/sochi/">Сочи</a>
+<a href="/prognozy/krasnoyarsk-i-kray/">Красноярск</a>
+<a class="menu-subcity" href="/prognozy/krasnoyarskoe-vodokhranilishche/">Красноярское водохранилище</a>
+<a href="/prognozy/kurgan-i-oblast/">Курган</a>
+<a href="/prognozy/kursk-i-oblast/">Курск</a>
+<a href="/prognozy/lipetsk-i-oblast/">Липецк</a>
+<a href="/prognozy/moskva-i-oblast/">Москва</a>
+<a class="menu-subcity" href="/prognozy/istrinskoe-vodokhranilishche/">Истринское водохранилище</a>
+<a class="menu-subcity" href="/prognozy/mozhayskoe-vodokhranilishche/">Можайское водохранилище</a>
+<a class="menu-subcity" href="/prognozy/ruzskoe-vodokhranilishche/">Рузское водохранилище</a>
+<a href="/prognozy/nizhniy-novgorod-i-oblast/">Нижний Новгород</a>
+<a href="/prognozy/novosibirsk-i-oblast/">Новосибирск</a>
+<a class="menu-subcity" href="/prognozy/novosibirskoe-vodokhranilishche/">Новосибирское водохранилище</a>
+<a href="/prognozy/omsk-i-oblast/">Омск</a>
+<a href="/prognozy/orenburg-i-oblast/">Оренбург</a>
+<a href="/prognozy/orel-i-oblast/">Орёл</a>
+<a href="/prognozy/penza-i-oblast/">Пенза</a>
+<a href="/prognozy/perm-i-kray/">Пермь</a>
+<a href="/prognozy/petrozavodsk-i-kareliya/">Петрозаводск</a>
+<a href="/prognozy/pskov-i-oblast/">Псков</a>
+<a class="menu-subcity" href="/prognozy/pskovsko-chudskoe-ozero/">Псковско-Чудское озеро</a>
+<a href="/prognozy/rostov-na-donu-i-oblast/">Ростов-на-Дону</a>
+<a class="menu-subcity" href="/prognozy/taganrog/">Таганрог</a>
+<a href="/prognozy/ryazan-i-oblast/">Рязань</a>
+<a href="/prognozy/samara-i-oblast/">Самара</a>
+<a class="menu-subcity" href="/prognozy/tolyatti/">Тольятти</a>
+<a href="/prognozy/sankt-peterburg-i-oblast/">Санкт-Петербург</a>
+<a class="menu-subcity" href="/prognozy/ladozhskoe-ozero/">Ладожское озеро</a>
+<a href="/prognozy/saratov-i-oblast/">Саратов</a>
+<a href="/prognozy/simferopol-i-krym/">Симферополь</a>
+<a href="/prognozy/smolensk-i-oblast/">Смоленск</a>
+<a class="menu-subcity" href="/prognozy/vazuzskoe-vodokhranilishche/">Вазузское водохранилище</a>
+<a class="menu-subcity" href="/prognozy/yauzskoe-vodokhranilishche/">Яузское водохранилище</a>
+<a href="/prognozy/stavropol-i-kray/">Ставрополь</a>
+<a href="/prognozy/tver-i-oblast/">Тверь</a>
+<a class="menu-subcity" href="/prognozy/konakovo/">Конаково</a>
+<a class="menu-subcity" href="/prognozy/ivankovskoe-vodokhranilishche/">Иваньковское водохранилище</a>
+<a class="menu-subcity" href="/prognozy/ozero-seliger/">Озеро Селигер</a>
+<a href="/prognozy/tomsk-i-oblast/">Томск</a>
+<a href="/prognozy/tula-i-oblast/">Тула</a>
+<a href="/prognozy/tyumen-i-oblast/">Тюмень</a>
+<a href="/prognozy/ulyanovsk-i-oblast/">Ульяновск</a>
+<a href="/prognozy/ufa-i-bashkortostan/">Уфа</a>
+<a href="/prognozy/khabarovsk-i-kray/">Хабаровск</a>
+<a href="/prognozy/khanty-mansiysk-i-yugra/">Ханты-Мансийск</a>
+<a class="menu-subcity" href="/prognozy/nizhnevartovsk/">Нижневартовск</a>
+<a class="menu-subcity" href="/prognozy/surgut/">Сургут</a>
+<a href="/prognozy/cheboksary-i-chuvashiya/">Чебоксары</a>
+<a href="/prognozy/chelyabinsk-i-oblast/">Челябинск</a>
+<a class="menu-subcity" href="/prognozy/magnitogorsk/">Магнитогорск</a>
+<a href="/prognozy/yaroslavl-i-oblast/">Ярославль</a>
+<a href="/prognozy/akhtubinsk/">Ахтубинск</a>
+<a href="/prognozy/bratsk/">Братск</a>
+<a href="/prognozy/vazuzskoe-vodokhranilishche/">Вазузское водохранилище</a>
+<a href="/prognozy/volgogradskoe-vodokhranilishche/">Волгоградское водохранилище</a>
+<a href="/prognozy/volzhskiy/">Волжский</a>
+<a href="/prognozy/gorkovskoe-vodokhranilishche/">Горьковское водохранилище</a>
+<a href="/prognozy/ivankovskoe-vodokhranilishche/">Иваньковское водохранилище</a>
+<a href="/prognozy/istrinskoe-vodokhranilishche/">Истринское водохранилище</a>
+<a href="/prognozy/konakovo/">Конаково</a>
+<a href="/prognozy/krasnoyarskoe-vodokhranilishche/">Красноярское водохранилище</a>
+<a href="/prognozy/kuybyshevskoe-vodokhranilishche/">Куйбышевское водохранилище</a>
+<a href="/prognozy/ladozhskoe-ozero/">Ладожское озеро</a>
+<a href="/prognozy/magnitogorsk/">Магнитогорск</a>
+<a href="/prognozy/mozhayskoe-vodokhranilishche/">Можайское водохранилище</a>
+<a href="/prognozy/naberezhnye-chelny/">Набережные Челны</a>
+<a href="/prognozy/nizhnevartovsk/">Нижневартовск</a>
+<a href="/prognozy/nizhniy-tagil/">Нижний Тагил</a>
+<a href="/prognozy/novokuznetsk/">Новокузнецк</a>
+<a href="/prognozy/novosibirskoe-vodokhranilishche/">Новосибирское водохранилище</a>
+<a href="/prognozy/ozero-baykal/">Озеро Байкал</a>
+<a href="/prognozy/ozero-ilmen/">Озеро Ильмень</a>
+<a href="/prognozy/ozero-seliger/">Озеро Селигер</a>
+<a href="/prognozy/onezhskoe-ozero/">Онежское озеро</a>
+<a href="/prognozy/pskovsko-chudskoe-ozero/">Псковско-Чудское озеро</a>
+<a href="/prognozy/reka-akhtuba/">Река Ахтуба</a>
+<a href="/prognozy/reka-volga/">Река Волга</a>
+<a href="/prognozy/reka-don/">Река Дон</a>
+<a href="/prognozy/reka-enisey/">Река Енисей</a>
+<a href="/prognozy/reka-irtysh/">Река Иртыш</a>
+<a href="/prognozy/reka-kama/">Река Кама</a>
+<a href="/prognozy/reka-ob/">Река Обь</a>
+<a href="/prognozy/reka-oka/">Река Ока</a>
+<a href="/prognozy/ruzskoe-vodokhranilishche/">Рузское водохранилище</a>
+<a href="/prognozy/rybinskoe-vodokhranilishche/">Рыбинское водохранилище</a>
+<a href="/prognozy/saratovskoe-vodokhranilishche/">Саратовское водохранилище</a>
+<a href="/prognozy/sochi/">Сочи</a>
+<a href="/prognozy/surgut/">Сургут</a>
+<a href="/prognozy/taganrog/">Таганрог</a>
+<a href="/prognozy/tolyatti/">Тольятти</a>
+<a href="/prognozy/finskiy-zaliv/">Финский залив</a>
+<a href="/prognozy/kharabali/">Харабали</a>
+<a href="/prognozy/tsimlyanskoe-vodokhranilishche/">Цимлянское водохранилище</a>
+<a href="/prognozy/cheboksarskoe-vodokhranilishche/">Чебоксарское водохранилище</a>
+<a href="/prognozy/cherepovets/">Череповец</a>
+<a href="/prognozy/yauzskoe-vodokhranilishche/">Яузское водохранилище</a>
+
+        </div>
+      </nav>
+      <label for="menu" class="menu-overlay"></label>
+    </div>
+
+    <!-- Трёхпозиционный переключатель темы: светлый / как в системе / тёмный -->
+    <div class="theme-switch" role="group" aria-label="Тема оформления">
+      <button type="button" data-theme="light" class="theme-opt" title="Светлая тема">
+        <span class="theme-icon sun">☀︎</span>
+      </button>
+      <button type="button" data-theme="system" class="theme-opt" title="Как в системе">
+        <span class="theme-icon sys">◐</span>
+      </button>
+      <button type="button" data-theme="dark" class="theme-opt" title="Тёмная тема">
+        <span class="theme-icon moon">☾</span>
+      </button>
+    </div>
   </div>
+
+  <div class="app centered">
+
+    <!-- Хлебные крошки -->
+    <nav class="crumbs"><span class="crumb-text">Главная</span></nav>
+
+    <!-- Заголовок -->
+    <h1>Tropa — прогноз клёва</h1>
+
+    <div class="seo-text">
+    <p><strong>Tropa</strong> — это умный <strong>прогноз клёва рыбы на неделю</strong>, специализированная <strong>погода для рыбалки</strong> и <strong>лунный календарь рыбака</strong> в одном месте без рекламы и лишнего визуального шума. Сервис помогает за минуту оценить обстановку на водоёме <strong>на сегодня, на завтра</strong> и ближайшие 7 дней, чтобы выбрать удачное время для выезда.</p>
+
+<h2>Как мы считаем прогноз</h2>
+<p>Обычная метеосводка не отвечает на главный вопрос: <em>будет ли брать рыба?</em> Алгоритм Tropa сопоставляет погодные условия с повадками конкретных видов, опираясь на ключевые факторы клёва:</p>
+
+<ul>
+  <li><strong>Атмосферное давление для рыбалки.</strong> График барометра показывает не просто цифры, а динамику: ровное давление благоприятно для мирной рыбы, тогда как резкие перепады или затяжное падение часто меняют поведение щуки и судака. Вы сразу видите, <strong>какое давление сейчас и подходит ли оно для рыбалки</strong>.</li>
+  <li><strong>Часы активности клёва (утро, день, вечер, ночь).</strong> Каждый день разбит на четыре суточных периода. Это помогает заранее понять, в какие часы выше шанс на выход <strong>хищной рыбы</strong> (щуки, окуня, судака, налима), а когда на прикорм подходит <strong>мирная рыба</strong> (лещ, плотва, карась, язь).</li>
+  <li><strong>Ветер, температура и лунный календарь клёва.</strong> Учитываем направление и силу ветра, осадки, прогрев и остывание воды, продолжительность светового дня и фазы луны. Расчёты одинаково полезны и для летней ловли с берега и лодки, и для <strong>зимней рыбалки</strong> со льда.</li>
+</ul>
+
+    </div>
+
+    <!-- Кнопка на страницу регионов -->
+    <div class="city-menu" style="display:block; width:min(340px,100%); margin:16px auto 22px;">
+      <a href="/prognozy/" style="display:flex; align-items:center; justify-content:center; background:var(--bg-card); border:1px solid var(--line); color:var(--text); border-radius:12px; padding:14px 16px; font-size:16px; font-weight:700; text-decoration:none; transition:background .15s, color .15s, border-color .15s;">
+        Все города и водоемы
+      </a>
+    </div>
+
+    <!-- Города (поток ссылок-чипов) -->
+    <nav class="region-chips" aria-label="Города">
+	<a class="region-chip" href="/prognozy/abakan-i-khakasiya/">Абакан</a>
+<a class="region-chip" href="/prognozy/arkhangelsk-i-oblast/">Архангельск</a>
+<a class="region-chip" href="/prognozy/astrakhan-i-oblast/">Астрахань</a>
+<a class="region-chip" href="/prognozy/akhtubinsk/">Ахтубинск</a>
+<a class="region-chip" href="/prognozy/barnaul-i-altayskiy-kray/">Барнаул</a>
+<a class="region-chip" href="/prognozy/belgorod-i-oblast/">Белгород</a>
+<a class="region-chip" href="/prognozy/bratsk/">Братск</a>
+<a class="region-chip" href="/prognozy/bryansk-i-oblast/">Брянск</a>
+<a class="region-chip" href="/prognozy/vazuzskoe-vodokhranilishche/">Вазузское водохранилище</a>
+<a class="region-chip" href="/prognozy/velikiy-novgorod-i-oblast/">Великий Новгород</a>
+<a class="region-chip" href="/prognozy/vladivostok-i-primorskiy-kray/">Владивосток</a>
+<a class="region-chip" href="/prognozy/vladikavkaz-i-severnaya-osetiya/">Владикавказ</a>
+<a class="region-chip" href="/prognozy/volgograd-i-oblast/">Волгоград</a>
+<a class="region-chip" href="/prognozy/volgogradskoe-vodokhranilishche/">Волгоградское водохранилище</a>
+<a class="region-chip" href="/prognozy/volzhskiy/">Волжский</a>
+<a class="region-chip" href="/prognozy/vologda-i-oblast/">Вологда</a>
+<a class="region-chip" href="/prognozy/voronezh-i-oblast/">Воронеж</a>
+<a class="region-chip" href="/prognozy/gorkovskoe-vodokhranilishche/">Горьковское водохранилище</a>
+<a class="region-chip" href="/prognozy/ekaterinburg-i-oblast/">Екатеринбург</a>
+<a class="region-chip" href="/prognozy/ivanovo-i-oblast/">Иваново</a>
+<a class="region-chip" href="/prognozy/ivankovskoe-vodokhranilishche/">Иваньковское водохранилище</a>
+<a class="region-chip" href="/prognozy/izhevsk-i-udmurtiya/">Ижевск</a>
+<a class="region-chip" href="/prognozy/irkutsk-i-oblast/">Иркутск</a>
+<a class="region-chip" href="/prognozy/istrinskoe-vodokhranilishche/">Истринское водохранилище</a>
+<a class="region-chip" href="/prognozy/kazan-i-tatarstan/">Казань</a>
+<a class="region-chip" href="/prognozy/kaliningrad-i-oblast/">Калининград</a>
+<a class="region-chip" href="/prognozy/kaluga-i-oblast/">Калуга</a>
+<a class="region-chip" href="/prognozy/kemerovo-i-oblast/">Кемерово</a>
+<a class="region-chip" href="/prognozy/kirov-i-oblast/">Киров</a>
+<a class="region-chip" href="/prognozy/konakovo/">Конаково</a>
+<a class="region-chip" href="/prognozy/kostroma-i-oblast/">Кострома</a>
+<a class="region-chip" href="/prognozy/krasnodar-i-kray/">Краснодар</a>
+<a class="region-chip" href="/prognozy/krasnoyarsk-i-kray/">Красноярск</a>
+<a class="region-chip" href="/prognozy/krasnoyarskoe-vodokhranilishche/">Красноярское водохранилище</a>
+<a class="region-chip" href="/prognozy/kuybyshevskoe-vodokhranilishche/">Куйбышевское водохранилище</a>
+<a class="region-chip" href="/prognozy/kurgan-i-oblast/">Курган</a>
+<a class="region-chip" href="/prognozy/kursk-i-oblast/">Курск</a>
+<a class="region-chip" href="/prognozy/ladozhskoe-ozero/">Ладожское озеро</a>
+<a class="region-chip" href="/prognozy/lipetsk-i-oblast/">Липецк</a>
+<a class="region-chip" href="/prognozy/magnitogorsk/">Магнитогорск</a>
+<a class="region-chip" href="/prognozy/mozhayskoe-vodokhranilishche/">Можайское водохранилище</a>
+<a class="region-chip" href="/prognozy/moskva-i-oblast/">Москва</a>
+<a class="region-chip" href="/prognozy/naberezhnye-chelny/">Набережные Челны</a>
+<a class="region-chip" href="/prognozy/nizhnevartovsk/">Нижневартовск</a>
+<a class="region-chip" href="/prognozy/nizhniy-novgorod-i-oblast/">Нижний Новгород</a>
+<a class="region-chip" href="/prognozy/nizhniy-tagil/">Нижний Тагил</a>
+<a class="region-chip" href="/prognozy/novokuznetsk/">Новокузнецк</a>
+<a class="region-chip" href="/prognozy/novosibirsk-i-oblast/">Новосибирск</a>
+<a class="region-chip" href="/prognozy/novosibirskoe-vodokhranilishche/">Новосибирское водохранилище</a>
+<a class="region-chip" href="/prognozy/ozero-baykal/">Озеро Байкал</a>
+<a class="region-chip" href="/prognozy/ozero-ilmen/">Озеро Ильмень</a>
+<a class="region-chip" href="/prognozy/ozero-seliger/">Озеро Селигер</a>
+<a class="region-chip" href="/prognozy/omsk-i-oblast/">Омск</a>
+<a class="region-chip" href="/prognozy/onezhskoe-ozero/">Онежское озеро</a>
+<a class="region-chip" href="/prognozy/orenburg-i-oblast/">Оренбург</a>
+<a class="region-chip" href="/prognozy/orel-i-oblast/">Орёл</a>
+<a class="region-chip" href="/prognozy/penza-i-oblast/">Пенза</a>
+<a class="region-chip" href="/prognozy/perm-i-kray/">Пермь</a>
+<a class="region-chip" href="/prognozy/petrozavodsk-i-kareliya/">Петрозаводск</a>
+<a class="region-chip" href="/prognozy/pskov-i-oblast/">Псков</a>
+<a class="region-chip" href="/prognozy/pskovsko-chudskoe-ozero/">Псковско-Чудское озеро</a>
+<a class="region-chip" href="/prognozy/reka-akhtuba/">Река Ахтуба</a>
+<a class="region-chip" href="/prognozy/reka-volga/">Река Волга</a>
+<a class="region-chip" href="/prognozy/reka-don/">Река Дон</a>
+<a class="region-chip" href="/prognozy/reka-enisey/">Река Енисей</a>
+<a class="region-chip" href="/prognozy/reka-irtysh/">Река Иртыш</a>
+<a class="region-chip" href="/prognozy/reka-kama/">Река Кама</a>
+<a class="region-chip" href="/prognozy/reka-ob/">Река Обь</a>
+<a class="region-chip" href="/prognozy/reka-oka/">Река Ока</a>
+<a class="region-chip" href="/prognozy/rostov-na-donu-i-oblast/">Ростов-на-Дону</a>
+<a class="region-chip" href="/prognozy/ruzskoe-vodokhranilishche/">Рузское водохранилище</a>
+<a class="region-chip" href="/prognozy/rybinskoe-vodokhranilishche/">Рыбинское водохранилище</a>
+<a class="region-chip" href="/prognozy/ryazan-i-oblast/">Рязань</a>
+<a class="region-chip" href="/prognozy/samara-i-oblast/">Самара</a>
+<a class="region-chip" href="/prognozy/sankt-peterburg-i-oblast/">Санкт-Петербург</a>
+<a class="region-chip" href="/prognozy/saratov-i-oblast/">Саратов</a>
+<a class="region-chip" href="/prognozy/saratovskoe-vodokhranilishche/">Саратовское водохранилище</a>
+<a class="region-chip" href="/prognozy/simferopol-i-krym/">Симферополь</a>
+<a class="region-chip" href="/prognozy/smolensk-i-oblast/">Смоленск</a>
+<a class="region-chip" href="/prognozy/sochi/">Сочи</a>
+<a class="region-chip" href="/prognozy/stavropol-i-kray/">Ставрополь</a>
+<a class="region-chip" href="/prognozy/surgut/">Сургут</a>
+<a class="region-chip" href="/prognozy/taganrog/">Таганрог</a>
+<a class="region-chip" href="/prognozy/tver-i-oblast/">Тверь</a>
+<a class="region-chip" href="/prognozy/tolyatti/">Тольятти</a>
+<a class="region-chip" href="/prognozy/tomsk-i-oblast/">Томск</a>
+<a class="region-chip" href="/prognozy/tula-i-oblast/">Тула</a>
+<a class="region-chip" href="/prognozy/tyumen-i-oblast/">Тюмень</a>
+<a class="region-chip" href="/prognozy/ulyanovsk-i-oblast/">Ульяновск</a>
+<a class="region-chip" href="/prognozy/ufa-i-bashkortostan/">Уфа</a>
+<a class="region-chip" href="/prognozy/finskiy-zaliv/">Финский залив</a>
+<a class="region-chip" href="/prognozy/khabarovsk-i-kray/">Хабаровск</a>
+<a class="region-chip" href="/prognozy/khanty-mansiysk-i-yugra/">Ханты-Мансийск</a>
+<a class="region-chip" href="/prognozy/kharabali/">Харабали</a>
+<a class="region-chip" href="/prognozy/tsimlyanskoe-vodokhranilishche/">Цимлянское водохранилище</a>
+<a class="region-chip" href="/prognozy/cheboksarskoe-vodokhranilishche/">Чебоксарское водохранилище</a>
+<a class="region-chip" href="/prognozy/cheboksary-i-chuvashiya/">Чебоксары</a>
+<a class="region-chip" href="/prognozy/chelyabinsk-i-oblast/">Челябинск</a>
+<a class="region-chip" href="/prognozy/cherepovets/">Череповец</a>
+<a class="region-chip" href="/prognozy/yaroslavl-i-oblast/">Ярославль</a>
+<a class="region-chip" href="/prognozy/yauzskoe-vodokhranilishche/">Яузское водохранилище</a>
+
+    </nav>
+
+
+  </div><!-- /.app -->
+
+    <footer class="site-footer">
+      <div class="footer-about">
+        <h2 class="footer-title">О проекте</h2>
+        <p>Tropa — навигатор рыбака: бесплатный прогноз клёва, погода для рыбалки, атмосферное давление и лунный календарь по городам России. Прогнозы носят справочный характер и не заменяют правила безопасности на водоёме.</p>
+        <p class="footer-links"><a href="/prognozy/">Все города и водоёмы</a> · <a href="/faq/">Частые вопросы о прогнозе клёва</a></p>
+      </div>
+      <div class="footer-bottom">
+        <section class="footer-col">
+          <h2 class="footer-title">Контакты</h2>
+          <p>Вопросы, замечания и предложения по работе сервиса: <a href="mailto:specialniJ@yandex.ru">specialniJ@yandex.ru</a></p>
+        </section>
+        <section class="footer-col">
+          <h2 class="footer-title">Документы</h2>
+          <p><a href="/legal/privacy/">Правила и политика конфиденциальности</a></p>
+        </section>
+      </div>
+      <p class="footer-copy">© 2026 Tropa — навигатор рыбака</p>
+    </footer>
+</div><!-- /.wrap -->
+
+<button class="back-top" id="backTop" type="button" aria-label="Наверх" title="Наверх" hidden>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M12,10.8L8.1,14.7q-0.27,0.28-0.7,0.28T6.7,14.7T6.43,14T6.7,13.3l4.6-4.6Q11.6,8.4 12,8.4t0.7,0.3l4.6,4.6q0.27,0.28 0.27,0.7T17.3,14.7t-0.7,0.28T15.9,14.7L12,10.8Z"/></svg>
+</button>
+
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Уведомление об использовании cookie" hidden>
+  <p class="cookie-text">Мы используем файлы cookie и Яндекс.Метрику, чтобы анализировать посещаемость и улучшать сайт. Вы можете принять аналитические cookie или оставить только необходимые. <a href="/legal/privacy/">Правила и политика конфиденциальности</a></p>
+  <div class="cookie-actions">
+    <button type="button" class="cookie-btn" id="cookieDecline">Только необходимые</button>
+    <button type="button" class="cookie-btn cookie-btn-accept" id="cookieAccept">Принять</button>
+  </div>
+</div>
+
+<script src="/assets/app.js?v=12"></script>
+
 </body>
 </html>

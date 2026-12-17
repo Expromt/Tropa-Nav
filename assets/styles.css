@@ -1,0 +1,953 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap');
+
+/* ============================================================
+   ДИЗАЙН-СИСТЕМА — прогнозная страница
+   Токены через CSS custom properties.
+   Тема: авто по системе (prefers-color-scheme) + ручной переключатель (light/system/dark).
+   ============================================================ */
+
+/* ---- 1. Светлая тема (по умолчанию) ---- */
+:root {
+  --bg: #f4f1ea;
+  --bg-card: #ffffff;
+  --bg-chip: #f3ede1;
+  --text: #37322a;
+  --text-muted: #837968;
+  --line: #e8e0d1;
+
+  --primary: #4e463a;
+  --accent: #96663a;
+  --accent-soft: #f1e6d5;
+  --accent-strong: #735022;
+  --trophy: #7c3aed;
+
+  --good: #4f8a65;
+  --mid: #a67231;
+  --bad: #ac5f5f;
+  --none: #727a86;
+  --excellent: #7561ad;
+
+  --good-soft: #b9dcc4;
+  --mid-soft: #efd5ad;
+  --bad-soft: #e7b5b5;
+  --none-soft: #c6cbd3;
+  --excellent-soft: #d0c5ea;
+  --burgundy: #7b1e3a;
+  --divider-text: var(--text);
+  --divider-stripe: var(--accent-soft);
+  --chip-hover-bg: var(--accent-soft);
+  --chip-hover-color: var(--text);
+  --wknd-hover-bg: #f3e5e1;
+  --backtop-bg: rgba(115, 80, 34, .62);
+
+  --radius: 16px;
+  --shadow: none;
+  --font: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ---- 2. Тёмная тема — по системе, ТОЛЬКО когда не задан явный светлый выбор ---- */
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    --bg: #141311;
+    --bg-card: #1e1b16;
+    --bg-chip: #28231c;
+    --text: #d6cfc2;
+    --text-muted: #98907f;
+    --line: #36312a;
+    --accent: #b28552;
+    --accent-soft: #e8dcc7;
+    --accent-strong: #c7ad8a;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+    --burgundy: #c96a8a;
+    --divider-text: rgba(214,207,194,.28);
+    --divider-stripe: rgba(214,207,194,.18);
+    --chip-hover-bg: #3a332a;
+    --chip-hover-color: #e8dcc7;
+    --wknd-hover-bg: #3a2a2b;
+    --backtop-bg: rgba(160, 140, 110, .55);
+    --good: #86c7a0;
+    --mid: #e6b675;
+    --bad: #e48a8a;
+    --none: #a2adbd;
+    --excellent: #ab94e8;
+
+    --good-soft: #a3d7b5;
+    --mid-soft: #f0cb95;
+    --bad-soft: #eca0a0;
+    --none-soft: #bec5d0;
+    --excellent-soft: #c6b4f0;
+  }
+}
+
+/* ---- 3. Тема: управляется через атрибут data-theme на <html> ---- */
+.app { flex: 1 0 auto; transition: background .2s, color .2s; }
+
+/* Тёмная тема по атрибуту (явный выбор «тёмный») */
+html[data-theme="dark"] {
+  --bg: #141311;
+  --bg-card: #1e1b16;
+  --bg-chip: #28231c;
+  --text: #d6cfc2;
+  --text-muted: #98907f;
+  --line: #36312a;
+  --accent: #b28552;
+  --accent-soft: #e8dcc7;
+  --accent-strong: #c7ad8a;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+  --burgundy: #c96a8a;
+  --divider-text: rgba(214,207,194,.28);
+  --divider-stripe: rgba(214,207,194,.18);
+  --chip-hover-bg: #3a332a;
+  --chip-hover-color: #e8dcc7;
+  --wknd-hover-bg: #3a2a2b;
+  --backtop-bg: rgba(160, 140, 110, .55);
+}
+html[data-theme="light"] body { color-scheme: light; }
+html[data-theme="dark"] body { color-scheme: dark; }
+
+/* ---- 4. Базовые ---- */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  transition: background .2s, color .2s;
+}
+a { color: var(--accent-strong); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible, [role="button"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 12px 16px 48px; min-height: 100vh; display: flex; flex-direction: column; }
+
+/* ---- 5. Шапка с хлебными крошками и заголовком ---- */
+.crumbs { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
+.crumbs a { color: var(--text-muted); }
+.crumbs .crumb-text { color: var(--text-muted); }
+h1 { margin: 0 0 6px; font-size: 26px; line-height: 1.25; font-weight: 800; }
+.headline-week {
+  font-size: .58em;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.headline-sub {
+  margin: 0 0 22px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.day-title {
+  margin: 10px 0 10px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.city-sub { color: var(--text-muted); font-size: 14px; }
+
+/* ---- Дни: у каждого свой блок табов, все дни видимы (индексация) ---- */
+.days { margin-top: 8px; }
+.daycard {
+  position: relative;
+  padding: 0 0 8px;
+  margin-bottom: 24px;
+  scroll-margin-top: 16px;
+}
+/* Горизонтальные штриховые полосы-разделители: от краёв блока до табов дней (кроме первого) */
+.daycard:not(:first-child)::before,
+.daycard:not(:first-child)::after {
+  content: "";
+  position: absolute;
+  top: 23px;
+  height: 22px;
+  border-radius: 8px;
+  background: linear-gradient(135deg,
+    var(--divider-stripe) 25%, transparent 25%,
+    transparent 50%, var(--divider-stripe) 50%,
+    var(--divider-stripe) 75%, transparent 75%);
+  background-size: 11px 11px;
+  opacity: .85;
+}
+.daycard:not(:first-child)::before { left: 0; width: calc(50% - 196px); }
+.daycard:not(:first-child)::after  { right: 0; width: calc(50% - 196px); }
+.daytabs {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: clamp(3px, 1vw, 6px);
+  padding: 0 6px;
+  margin: 54px auto 18px;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: clamp(6px, 2.2vw, 9px) clamp(6px, 2.6vw, 12px);
+  border-radius: 10px;
+  color: var(--text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.tab:hover { background: var(--bg-chip); text-decoration: none; }
+.tab span { font-size: clamp(9px, 2.4vw, 13px); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
+.tab b { font-size: clamp(15px, 4.5vw, 24px); font-weight: 800; line-height: 1.1; }
+/* Суббота / воскресенье — приглушённая красноватая метка границы недели */
+.tab.wknd { color: #a8756b; }
+.tab.wknd span { color: #a8756b; }
+.tab.wknd b { color: #a8756b; }
+.tab.wknd.active { background: #f0ddD8; color: #8a574d; }
+.tab.wknd.active span { color: inherit; }
+.tab.wknd.active b { color: inherit; }
+.tab.wknd:hover { background: var(--wknd-hover-bg); }
+.tab.active { background: var(--accent-soft); color: var(--accent-strong); }
+html[data-theme="dark"] .tab.active {
+  background: var(--accent-soft);
+  color: #3a2a12;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .tab.active {
+    background: var(--accent-soft);
+    color: #3a2a12;
+  }
+}
+.daytitle { margin: 0 0 4px; font-size: 17px; font-weight: 700; }
+.day-text { margin-top: 10px; }
+.day-text p { margin: 0 0 10px; font-size: 15px; line-height: 1.6; color: var(--text); }
+
+.verdict { margin-top: 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.verdict-badge { font-weight: 700; padding: 6px 14px; border-radius: 100px; font-size: 15px; color: #3a332a; }
+.verdict-badge[data-v="excellent"] { background: var(--excellent-soft); }
+.verdict-badge[data-v="good"] { background: var(--good-soft); }
+.verdict-badge[data-v="mid"]  { background: var(--mid-soft); }
+.verdict-badge[data-v="bad"]  { background: var(--bad-soft); }
+.verdict-badge[data-v="none"] { background: var(--none-soft); }
+.verdict-note { color: var(--text-muted); font-size: 13px; }
+
+/* ---- Свёдка погоды: геро-температура + сетка 2×2 ---- */
+.summary {
+  display: flex;
+  align-items: stretch;
+  gap: 18px;
+  margin: 14px 0 0;
+  padding: 16px 18px;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  font-size: 14px;
+}
+
+.summary-hero {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding-right: 18px;
+  border-right: 1px solid var(--line);
+  min-width: 0;
+}
+.summary-temp {
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--text);
+}
+.summary-temp b { font-size: 26px; font-weight: 800; vertical-align: super; line-height: 0; }
+/* Диапазон температур в геро-блоке (напр. −5…+10°) */
+.summary-temp-range { font-size: 30px; }
+.summary-temp-range b { font-size: 19px; }
+.summary-cond {
+  font-size: 14px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.wx-icon {
+  width: 56px;
+  height: 56px;
+  display: inline-block;
+  object-fit: contain;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  flex: 0 0 auto;
+}
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+}
+.wx-icon[data-wx="04"]   { background-image: url("/icons/lightmode_04.svg"); }
+.wx-icon[data-wx="01d"]  { background-image: url("/icons/lightmode_01d.svg"); }
+.wx-icon[data-wx="03d"]  { background-image: url("/icons/lightmode_03d.svg"); }
+.wx-icon[data-wx="13"]   { background-image: url("/icons/lightmode_13.svg"); }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .wx-icon[data-wx="04"]  { background-image: url("/icons/darkmode_04.svg"); }
+  html:not([data-theme="light"]) .wx-icon[data-wx="01d"] { background-image: url("/icons/darkmode_01d.svg"); }
+  html:not([data-theme="light"]) .wx-icon[data-wx="03d"] { background-image: url("/icons/darkmode_03d.svg"); }
+  html:not([data-theme="light"]) .wx-icon[data-wx="13"]  { background-image: url("/icons/darkmode_13.svg"); }
+}
+html[data-theme="dark"] .wx-icon[data-wx="04"]  { background-image: url("/icons/darkmode_04.svg"); }
+html[data-theme="dark"] .wx-icon[data-wx="01d"] { background-image: url("/icons/darkmode_01d.svg"); }
+html[data-theme="dark"] .wx-icon[data-wx="03d"] { background-image: url("/icons/darkmode_03d.svg"); }
+html[data-theme="dark"] .wx-icon[data-wx="13"]  { background-image: url("/icons/darkmode_13.svg"); }
+.summary-grid {
+  position: relative;
+  flex: 1 1 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  row-gap: 14px;
+  column-gap: 18px;
+  align-content: center;
+  justify-items: stretch;
+}
+/* Горизонтальная линия-разделитель между верхним и нижним рядом */
+.summary-grid::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 0;
+  border-top: 1px solid var(--line);
+  opacity: 0.6;
+  pointer-events: none;
+}
+/* Вертикальная линия-разделитель между колонками */
+.summary-grid::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 1px solid var(--line);
+  opacity: 0.6;
+  pointer-events: none;
+}
+.summary-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+  gap: 8px;
+  min-width: 0;
+  text-align: left;
+}
+.summary-item .s-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  width: 90px;
+  text-align: left;
+}
+.s-ico {
+  font-size: 22px;
+  line-height: 1;
+  flex: 0 0 auto;
+  width: 22px;
+  text-align: center;
+}
+.s-ico-img {
+  width: 22px;
+  height: 22px;
+  display: inline-block;
+  vertical-align: middle;
+}
+.s-label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+.s-val { font-size: 17px; font-weight: 700; color: var(--text); line-height: 1.15; }
+.s-unit { font-size: 11.5px; color: var(--text-muted); }
+
+/* ---- График давления (canvas, под блоком погоды) ---- */
+.pressure-chart {
+  margin-top: 12px;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 10px 8px 2px;
+}
+.chart-desc {
+  margin: 2px 0 10px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+.press-range {
+  font-size: 0.78em;
+  font-weight: 500;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.pressure-chart canvas {
+  display: block;
+  width: 100%;
+  height: 180px;
+}
+
+/* ---- Блоки-дни (сегодня/завтра) ---- */
+.day { margin-top: 20px; }
+.day h2, .periods h2, .species h2, .cta h2 {
+  font-size: 18px; font-weight: 700; margin: 0 0 6px;
+}
+.day p {
+  margin: 0 0 10px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+}
+.day p strong { color: var(--accent-strong); }
+
+/* ---- Активность по периодам (плашки-строки) ---- */
+.periods { margin-top: 20px; }
+.period-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+.period {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  align-items: center;
+  position: relative;
+  padding: 12px 16px;
+  background: var(--bg-card);
+  border-radius: 12px;
+  gap: 10px 12px;
+}
+.period.active { background: var(--bg-card); }
+.period-left { display: flex; flex-direction: column; gap: 1px; align-self: center; }
+.period-name { font-weight: 700; font-size: 16px; }
+.period-sub { color: var(--text-muted); font-size: 12px; }
+.period-grade { position: absolute; top: 12px; right: 16px; font-weight: 700; font-size: 13px; white-space: nowrap; }
+.period-grade.excellent { color: var(--excellent); }
+.period-grade.good { color: var(--good); }
+.period-grade.mid { color: var(--mid); }
+.period-grade.bad { color: var(--bad); }
+.period-grade.none { color: var(--none); }
+.period-details { display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; color: var(--text-muted); }
+.period-details span { display: block; }
+/* Индикация изменения давления */
+.press-flat,
+.press-change,
+.press-minor { font-style: normal; color: inherit; }
+.hint { font-size: 12.5px; color: var(--text-muted); margin: 8px 0 0; }
+
+/* ---- Таблица видов ---- */
+.species { margin-top: 22px; }
+.species-table {
+  margin-top: 8px;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.species-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+.species-head span:nth-child(3) { justify-self: end; }
+.species-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+.species-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.species-row:last-child { border-bottom: none; }
+.species-row > :nth-child(2) { justify-self: center; }
+.species-row > :nth-child(3) { justify-self: end; }
+.badge-none { color: var(--none); font-weight: 600; }
+.badge-bad { color: var(--bad); font-weight: 600; }
+.badge-mid { color: var(--mid); font-weight: 600; }
+.badge-good { color: var(--good); font-weight: 600; }
+.badge-excellent { color: var(--excellent); font-weight: 600; }
+.badge-no { color: var(--bad); font-weight: 600; }
+.badge-lw { color: var(--mid); font-weight: 600; }
+.badge-ok { color: var(--good); font-weight: 600; }
+
+/* Итоговые строки по группам (хищная / мирная) в таблице видов */
+.species tr.group-row {
+  background: var(--bg-chip);
+}
+.species tr.group-row td {
+  font-weight: 700;
+  border-top: 1px solid var(--line);
+}
+.species tr.group-row td:first-child { color: var(--text); }
+
+/* Текстовый блок клёва хищной / мирной рыбы (обязательный, с выделением слов) */
+.groups-text {
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+}
+.groups-text strong { color: var(--accent-strong); font-weight: 700; }
+
+/* Заголовки блоков внутри карточки (клёв по группам, виды) */
+.grouptable-title {
+  margin: 14px 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Таблица клёва по группам (компактная, выделение цветом активности) */
+.groups-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: var(--bg-card);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.groups-table th, .groups-table td {
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.groups-table tr:last-child td { border-bottom: none; }
+.groups-table th {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  background: transparent;
+}
+.groups-table tr.group-row td { font-weight: 400; }
+.groups-table tr.group-row { background: transparent; }
+.groups-table td.act-excellent { color: var(--excellent); font-weight: 700; }
+.groups-table td.act-high { color: var(--good); font-weight: 700; }
+.groups-table td.act-mid  { color: var(--mid); font-weight: 700; }
+.groups-table td.act-low  { color: var(--bad); font-weight: 700; }
+.groups-table td.act-none { color: var(--none); font-weight: 700; }
+
+/* ---- CTA ---- */
+.cta {
+  margin-top: 22px;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 18px 18px;
+  text-align: center;
+}
+.cta h2 { font-size: 17px; }
+.cta p { margin: 6px 0 0; color: var(--text-muted); font-size: 14px; }
+
+/* ---- Разделитель между прогнозом и справочником региона ---- */
+.section-divider {
+  min-height: 44px;
+  padding: 8px 16px;
+  box-sizing: border-box;
+  margin: 28px 0 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg,
+    var(--divider-stripe) 25%, transparent 25%,
+    transparent 50%, var(--divider-stripe) 50%,
+    var(--divider-stripe) 75%, transparent 75%);
+  background-size: 22px 22px;
+  opacity: .85;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.section-divider-text {
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ---- Региональный блок ---- */
+.region {
+  margin-top: 22px;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 18px 18px;
+}
+.region-title { font-size: 17px; margin-bottom: 8px; }
+.region p { margin: 6px 0 0; color: var(--text); font-size: 14px; line-height: 1.55; }
+
+/* Чипы-ссылки справочника региона вверху страницы */
+.region-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+.region-chip {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-chip);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 100px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.region-chip:hover { background: var(--chip-hover-bg); border-color: var(--accent); color: var(--chip-hover-color); }
+.region-dot {
+  align-self: center;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  opacity: .4;
+  flex-shrink: 0;
+}
+
+/* Ссылки-рыбы в таблицах и информационный блок рыб */
+.fish-title { font-size: 16px; margin: 14px 0 4px; }
+.region .fish-title:first-of-type { margin-top: 6px; }
+.fish-type {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+  vertical-align: middle;
+  margin-left: 6px;
+}
+.fish-type.pred { background: rgba(172,95,95,.12); color: var(--bad); border: 1px solid rgba(172,95,95,.35); }
+.fish-type.mirnaya { background: rgba(79,138,101,.12); color: var(--good); border: 1px solid rgba(79,138,101,.35); }
+
+/* Заголовки блока «Запреты и ограничения» — тёмно-бордовые */
+#zaprety .fish-title { color: var(--burgundy); }
+.species a.fish-link { color: var(--accent-strong); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+.species a.fish-link:hover { color: var(--accent); text-decoration: underline; }
+
+/* ---- Верхняя панель: меню + переключатель темы ---- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 14px;
+  gap: 8px;
+}
+.menu-box { position: relative; }
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--bg-card);
+  border-radius: 10px;
+  padding: 3px;
+}
+/* Выпадающий список городов — абсолютный, чтобы не двигал переключатель */
+.menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 20;
+  min-width: 200px;
+  max-height: 80vh;
+  box-sizing: border-box;
+  background: var(--bg-card);
+  border-radius: 12px;
+  padding: 8px 0 8px 8px;
+}
+/* Открытое меню — колонка: поиск сверху, прокручиваемый список ниже */
+.menu-toggle:checked ~ .menu { display: flex; flex-direction: column; }
+.menu a { display: block; padding: 9px 12px; border-radius: 8px; color: var(--text); }
+.menu a:hover { background: var(--bg-chip); text-decoration: none; }
+.menu a.menu-subcity {
+  padding-left: 36px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.menu a[hidden] { display: none; }
+/* Поиск/фильтр городов в меню (не скроллится) */
+.menu-search { position: relative; margin: 2px 8px 0 2px; flex: 0 0 auto; }
+.menu-search-icon {
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  opacity: .6;
+  pointer-events: none;
+}
+.menu-search-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 34px 8px 32px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+.menu-search-input::placeholder { color: var(--text-muted); }
+.menu-search-input:focus { border-color: var(--accent); }
+.menu-search-clear {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.menu-search-clear img { width: 16px; height: 16px; opacity: .6; }
+.menu-search-clear:hover { background: var(--bg-chip); }
+.menu-search-clear[hidden] { display: none; }
+/* Разделитель между поиском и списком городов */
+.menu-divider {
+  height: 1px;
+  background: var(--line);
+  margin: 10px 8px 10px 0;
+  flex: 0 0 auto;
+}
+/* Прокручиваемый список городов: скроллбар у края меню, без фона трека */
+.menu-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.menu-list::-webkit-scrollbar { width: 6px; }
+.menu-list::-webkit-scrollbar-track { background: transparent; }
+.menu-list::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 3px;
+}
+.menu-list::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+/* Полупрозрачный оверлей: клик мимо закрывает меню (снимает чекбокс) */
+.menu-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  cursor: default;
+}
+.menu-toggle:checked ~ .menu-overlay { display: block; }
+
+/* ---- Меню (без JS, :checked) ---- */
+.menu-toggle { display: none; }
+.menu-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  cursor: pointer; padding: 10px 16px;
+  background: var(--bg-card); border-radius: 10px;
+  font-size: 14px; font-weight: 600; color: var(--text); user-select: none;
+}
+.menu-btn-icon { width: 18px; height: 18px; display: block; }
+
+/* ---- Переключатель темы ---- */
+.theme-opt {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  width: 34px;
+  height: 30px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 17px;
+  line-height: 1;
+  transition: background .15s, color .15s;
+}
+.theme-opt:hover { background: var(--bg-chip); }
+.theme-opt.active { background: var(--accent); color: #fff; }
+.theme-icon { display: inline-block; }
+.theme-icon.sys { font-size: 13px; }
+
+/* ---- Широкий экран: все показатели погоды в один ряд ---- */
+@media (min-width: 1000px) {
+  .summary-grid { grid-template-columns: repeat(4, 1fr); row-gap: 0; }
+  .summary-grid::before,
+  .summary-grid::after { display: none; }
+  .summary-item + .summary-item {
+    border-left: 1px solid var(--line);
+    padding-left: 16px;
+  }
+}
+
+/* ---- Широкий экран: «Прогноз по видам» — по две рыбы в ряд ---- */
+@media (min-width: 800px) {
+  .species-table { background: transparent; box-shadow: none; overflow: visible; }
+  .species-head { display: none; }
+  .species-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
+  .species-row {
+    background: var(--bg-card);
+    border-radius: 10px;
+    border-bottom: none;
+    padding: 8px 12px;
+  }
+}
+
+/* ---- Широкий экран: «Активность клёва по периодам» — по два периода в ряд ---- */
+@media (min-width: 800px) {
+  .period-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 12px;
+  }
+}
+
+/* ---- Адаптив (responsive, без отдельной мобильной) ---- */
+h2 { font-size: 18px; margin: 0; }
+.grid-2col { gap: 14px; }
+@media (max-width: 640px) {
+  h1 { font-size: 22px; }
+  .summary { gap: 8px 16px; }
+  .species table { font-size: 13px; }
+  .period { flex-wrap: nowrap; }
+}
+@media (max-width: 480px) {
+  .summary { flex-direction: column; align-items: stretch; gap: 12px; }
+  .summary-hero { flex-direction: row; align-items: center; gap: 12px; padding-right: 0; border-right: none; padding-bottom: 12px; border-bottom: 1px solid var(--line); min-width: 0; }
+  .summary-temp { font-size: 34px; }
+  .wx-icon { width: 48px; height: 48px; margin-left: 0; }
+  .summary-grid { grid-template-columns: 1fr 1fr; gap: 10px 20px; }
+}
+
+/* ---- Плавающая кнопка «наверх» ---- */
+.back-top {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 60;
+  width: 52px;
+  height: 52px;
+  border: none;
+  border-radius: 50%;
+  background: var(--backtop-bg);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0,0,0,.25);
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: transform .2s, visibility .2s, background .15s;
+}
+.back-top.visible {
+  visibility: visible;
+  transform: translateY(0);
+}
+.back-top:hover { background: rgba(90, 80, 65, .75); color: #fff; }
+.back-top:active { transform: scale(.94); }
+@media (prefers-reduced-motion: reduce) {
+  .back-top { transition: none; }
+}
+
+/* ---- Подвал сайта: о проекте, контакты, документы ---- */
+.site-footer {
+  width: 100%;
+  margin-top: 34px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  text-align: left;
+}
+.footer-about { margin-bottom: 16px; }
+.footer-about p { margin: 0 0 6px; max-width: 760px; }
+.footer-links { margin-top: 8px; }
+.footer-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.footer-title {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--text-muted);
+}
+.footer-col p { margin: 0 0 6px; }
+.site-footer a {
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.site-footer a:hover { color: var(--accent); }
+.footer-copy { margin: 18px 0 0; font-size: 12.5px; }
+@media (min-width: 800px) {
+  .footer-bottom { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 28px; }
+}
+
+/* ---- Баннер согласия на cookie ---- */
+.cookie-banner {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 80;
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 14px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .28);
+  color: var(--text);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.cookie-banner[hidden] { display: none; }
+.cookie-text { flex: 1 1 320px; margin: 0; min-width: 0; }
+.cookie-text a {
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.cookie-actions { display: flex; flex-wrap: wrap; gap: 8px; flex: 0 0 auto; }
+.cookie-btn {
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-chip);
+  color: var(--text);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.cookie-btn:hover { background: var(--chip-hover-bg); border-color: var(--accent); color: var(--chip-hover-color); }
+.cookie-btn-accept { background: var(--accent-strong); border-color: var(--accent-strong); color: var(--bg); }
+.cookie-btn-accept:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+@media (max-width: 520px) {
+  .cookie-actions { width: 100%; }
+  .cookie-btn { flex: 1 1 0; }
+}

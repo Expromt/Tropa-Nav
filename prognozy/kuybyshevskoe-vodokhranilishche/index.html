@@ -265,7 +265,7 @@
 
     <!-- Заголовок: страница города -->
     <h1>Рыбалка на Куйбышевском водохранилище <span class="headline-week">на неделю</span></h1>
-    <p class="headline-sub">Прогноз клёва рыбы на Куйбышевском водохранилище в ближайшие дни показывает постепенное ухудшение к середине периода из-за морозов до -18 °C, сменяющееся мягкой оттепелью ближе к концу семидневки. Атмосферное давление для зимней рыбалки будет держаться выше нормы с небольшими колебаниями, что потребует от рыбака поиска глубоких горизонтов и деликатных снастей. Часы активности рыбы сместятся на вечернее и ночное время, особенно у судака и берша при штиле. В целом календарь клёва рыбы обещает лучшие условия на 4–5 января при слабом южном ветре и температуре около -5 °C.</p>
+    <p class="headline-sub">В ближайшие дни прогноз клёва рыбы на Куйбышевском водохранилище будет меняться вместе с ветром и давлением. Сегодня и завтра мороз постепенно смягчится, но порывы ветра могут осложнить ловлю; в середине прогнозного периода условия станут спокойнее. Ближе к концу семидневки давление стабилизируется, хотя вечерний ветер усилится. Проверяйте прочность льда и ориентируйтесь на короткие выходы рыбы.</p>
 
     <nav class="region-chips" aria-label="Справочник по региону">
       <a class="region-chip" href="#orybalke">О рыбалке</a><span class="region-dot"></span>
@@ -281,69 +281,228 @@
       <!-- ======== День 1 ======== -->
       <section class="daycard" id="den-1">
         <nav class="daytabs" aria-label="Переход между днями">
-          <a class="tab active" href="#den-1"><span>Чт</span><b>31</b></a>
-<a class="tab" href="#den-2"><span>Пт</span><b>1</b></a>
-<a class="tab wknd" href="#den-3"><span>Сб</span><b>2</b></a>
-<a class="tab wknd" href="#den-4"><span>Вс</span><b>3</b></a>
-<a class="tab" href="#den-5"><span>Пн</span><b>4</b></a>
-<a class="tab" href="#den-6"><span>Вт</span><b>5</b></a>
-<a class="tab" href="#den-7"><span>Ср</span><b>6</b></a>
+          <a class="tab active wknd" href="#den-1"><span>Сб</span><b>2</b></a>
+<a class="tab wknd" href="#den-2"><span>Вс</span><b>3</b></a>
+<a class="tab" href="#den-3"><span>Пн</span><b>4</b></a>
+<a class="tab" href="#den-4"><span>Вт</span><b>5</b></a>
+<a class="tab" href="#den-5"><span>Ср</span><b>6</b></a>
+<a class="tab" href="#den-6"><span>Чт</span><b>7</b></a>
+<a class="tab" href="#den-7"><span>Пт</span><b>8</b></a>
 
         </nav>
-        <h2 class="daytitle">Прогноз на сегодня · 31 декабря</h2>
-        <div class="verdict"><span class="verdict-badge" data-v="good">Хорошо · 64</span><span class="verdict-note">обновлено сегодня, 06:00</span></div>
+        <h2 class="daytitle">Прогноз на сегодня · 2 января</h2>
+        <div class="verdict"><span class="verdict-badge" data-v="mid">Средне · 52</span><span class="verdict-note">обновлено сегодня, 06:00</span></div>
         <div class="day-text">
-          <p>Прогноз погоды для зимней рыбалки на сегодня указывает на пасмурную погоду для рыбалки со слабым снегом и умеренным южным ветром. Давление плавно растёт, что слегка сдерживает белую рыбу, но провоцирует короткий выход клыкастого. Ищите леща на русловых свалах, а окуня — у кромки старого камыша под снегом.</p>
-          <p><strong>Хищник. </strong>  Активность хищной рыбы сосредоточена в вечерних сумерках: судак берёт на глубине при слабом росте давления. Погода для рыбалки на окуня днём средняя, ищите полосатого в полводы над ямами.</p>
-          <p><strong>Мирная рыба. </strong>  Лещ капризничает на фоне роста давления, но на глубоких русловых ямах даёт редкие поклёвки на стоячую мормышку. Плотва держится средних горизонтов и требует активной игры.</p>
+          <p>Прогноз клёва рыбы на Куйбышевском водохранилище умеренный: мороз и ровное давление подходят для размеренной ловли со льда. Ищите рыбу на проверенных глубинах, не задерживаясь на пустой лунке.</p>
+          <p><strong>Хищник. </strong>  Судак, берш и окунь активнее на рассвете и в сумерках; пробуйте компактные приманки у бровок. Клёв хищной рыбы вероятнее ночью и вечером.</p>
+          <p><strong>Мирная рыба. </strong>  Лещ и плотва могут отзываться короткими выходами; используйте тонкую оснастку и небольшую прикормку. Карась, сазан и сом в глухозимье малоперспективны.</p>
         </div>
         <h3 class="grouptable-title">Прогноз погоды для рыбалки</h3>
         <div class="summary">
           <div class="summary-hero">
-            <img class="wx-icon" src="/icons/lightmode_04.svg" alt="" width="56" height="56">
-            <span class="hero-text"><span class="summary-temp summary-temp-range">-8...-6°</span><span class="summary-cond">Пасмурно</span></span>
+            <img class="wx-icon" src="/icons/lightmode_01d.svg" alt="" width="56" height="56">
+            <span class="hero-text"><span class="summary-temp summary-temp-range">-17...-13°</span><span class="summary-cond">Ясно</span></span>
           </div>
           <div class="summary-grid">
-            <div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_wind.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Ветер</span><span class="s-val">4 м/с</span><span class="s-unit">Ю-Восточный</span></span></div>
-            <div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_precip.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Осадки</span><span class="s-val">0.1</span><span class="s-unit">мм</span></span></div>
-            <div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_twilight.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Св. день</span><span class="s-val">7 ч 17 мин</span><span class="s-unit">08:09...15:26</span></span></div>
-            <div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_moon.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Луна</span><span class="s-val">51%</span><span class="s-unit">Последняя 1/4</span></span></div>
+            <div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_wind.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Ветер</span><span class="s-val">1 м/с</span><span class="s-unit">Ю-Восточный</span></span></div>
+            <div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_precip.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Осадки</span><span class="s-val">0</span><span class="s-unit">мм</span></span></div>
+            <div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_twilight.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Св. день</span><span class="s-val">7 ч 20 мин</span><span class="s-unit">08:08...15:28</span></span></div>
+            <div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_moon.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Луна</span><span class="s-val">30%</span><span class="s-unit">Убыв. серп</span></span></div>
           </div>
         </div>
-        <h3 class="grouptable-title">Плавное повышение • благоприятное давление для рыбалки, <span class="press-range">762...766 мм рт. ст.</span></h3>
-        <p class="chart-desc">Умеренный рост барометра (+4 мм рт. ст.) формирует благоприятное атмосферное давление для рыбалки. Подводные обитатели постепенно адаптируются и выходят на кормовые столы в утренние и дневные часы.</p>
-        <div class="pressure-chart"><canvas class="press-chart" data-values="763,
-763,
-762,
-762,
-765,
-766,
+        <h3 class="grouptable-title">Высокое давление для рыбалки • антициклон, <span class="press-range">767...768 мм рт. ст.</span></h3>
+        <p class="chart-desc">Стабильно высокий фон (768 мм рт. ст.) держит белую рыбу вполводы. Лучшие шансы — на участках с течением и в сумерках.</p>
+        <div class="pressure-chart"><canvas class="press-chart" data-values="770,
+769,
 768,
-768" data-times="00:00|08:00|16:00|24:00" data-labels="Ср, 30|
-Чт, 31|
-Пт, 1" role="img" aria-label="График давления"></canvas></div>
+768,
+767,
+767,
+768,
+768" data-times="00:00|08:00|16:00|24:00" data-labels="Пт, 1|
+Сб, 2|
+Вс, 3" role="img" aria-label="График давления"></canvas></div>
 
       <section class="periods">
         <h3 class="daytitle">Активность клёва по периодам</h3>
         <div class="period-list">
           <div class="period active">
             <div class="period-left"><span class="period-name">Утро</span><span class="period-sub">6:00–10:00</span></div>
-            <div class="period-details">Температура: -8°<br/>Ветер: 4 м/с, Ю-Восточный<br/>Давление: 762 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
-            <span class="period-grade good">Хорошо · 60</span>
+            <div class="period-details">Температура: -17°<br/>Ветер: 1 м/с, Ю-Восточный<br/>Давление: 768 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
+            <span class="period-grade mid">Средне · 51</span>
           </div>
           <div class="period">
             <div class="period-left"><span class="period-name">День</span><span class="period-sub">10:00–16:00</span></div>
-            <div class="period-details">Температура: -8°<br/>Ветер: 4 м/с, Южный<br/>Давление: 763 мм рт. ст., Плавно растёт (+2 мм) — рыба постепенно адаптируется</div>
-            <span class="period-grade good">Хорошо · 62</span>
+            <div class="period-details">Температура: -15°<br/>Ветер: 1 м/с, Ю-Восточный<br/>Давление: 767 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
+            <span class="period-grade none">Бесклёвье · 1</span>
           </div>
           <div class="period">
             <div class="period-left"><span class="period-name">Вечер</span><span class="period-sub">16:00–21:00</span></div>
-            <div class="period-details">Температура: -8°<br/>Ветер: 3 м/с, Южный<br/>Давление: 765 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
-            <span class="period-grade good">Хорошо · 68</span>
+            <div class="period-details">Температура: -15°<br/>Ветер: 2 м/с, Ю-Восточный<br/>Давление: 767 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
+            <span class="period-grade mid">Средне · 52</span>
           </div>
           <div class="period">
             <div class="period-left"><span class="period-name">Ночь</span><span class="period-sub">21:00–6:00</span></div>
-            <div class="period-details">Температура: -8°<br/>Ветер: 3 м/с, Южный<br/>Давление: 766 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
+            <div class="period-details">Температура: -16°<br/>Ветер: 2 м/с, Ю-Восточный<br/>Давление: 767 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
+            <span class="period-grade mid">Средне · 54</span>
+          </div>
+        </div>
+        <p class="hint">* Отсчёт периодов начинается с утра — так человеку привычнее, чем делить сутки с ночи.</p>
+      </section>
+
+      <section class="species">      <h3 class="grouptable-title">Прогноз по видам рыбы — на Куйбышевском водохранилище</h3>
+            <div class="species-table">
+        <div class="species-head">
+          <span>Рыба</span><span>Прогноз</span><span>Баллы клёва</span>
+        </div>
+        <div class="species-grid">
+            <div class="species-row"><a class="fish-link" href="#ryba-bersh">Берш</a><span class="badge-mid">Средне</span><span>54</span></div><div class="species-row"><a class="fish-link" href="#ryba-chekhon">Чехонь</a><span class="badge-bad">Слабо</span><span>15</span></div><div class="species-row"><a class="fish-link" href="#ryba-gustera">Густера</a><span class="badge-mid">Средне</span><span>36</span></div><div class="species-row"><a class="fish-link" href="#ryba-karas">Карась</a><span class="badge-none">Бесклёвье</span><span>3</span></div><div class="species-row"><a class="fish-link" href="#ryba-leshch">Лещ</a><span class="badge-mid">Средне</span><span>48</span></div><div class="species-row"><a class="fish-link" href="#ryba-okun">Окунь</a><span class="badge-mid">Средне</span><span>56</span></div><div class="species-row"><a class="fish-link" href="#ryba-plotva">Плотва</a><span class="badge-mid">Средне</span><span>50</span></div><div class="species-row"><a class="fish-link" href="#ryba-sazan">Сазан</a><span class="badge-none">Бесклёвье</span><span>5</span></div><div class="species-row"><a class="fish-link" href="#ryba-shchuka">Щука</a><span class="badge-mid">Средне</span><span>48</span></div><div class="species-row"><a class="fish-link" href="#ryba-som">Сом</a><span class="badge-none">Бесклёвье</span><span>2</span></div><div class="species-row"><a class="fish-link" href="#ryba-sudak">Судак</a><span class="badge-mid">Средне</span><span>58</span></div><div class="species-row"><a class="fish-link" href="#ryba-zherekh">Жерех</a><span class="badge-bad">Слабо</span><span>18</span></div>
+        </div>
+      </div>
+      <p class="hint">* Показаны только рыбы, встречающиеся на Куйбышевском водохранилище и Волжском бассейне. <a href="#ryby">Подробно о видах рыб</a><br>* Баллы клёва — оценка от 0 до 100.</p></section>
+
+      </section>
+
+      <!-- ======== День 2 ======== -->
+      <section class="daycard" id="den-2">
+        <nav class="daytabs" aria-label="Переход между днями">
+          <a class="tab wknd" href="#den-1"><span>Сб</span><b>2</b></a>
+<a class="tab active wknd" href="#den-2"><span>Вс</span><b>3</b></a>
+<a class="tab" href="#den-3"><span>Пн</span><b>4</b></a>
+<a class="tab" href="#den-4"><span>Вт</span><b>5</b></a>
+<a class="tab" href="#den-5"><span>Ср</span><b>6</b></a>
+<a class="tab" href="#den-6"><span>Чт</span><b>7</b></a>
+<a class="tab" href="#den-7"><span>Пт</span><b>8</b></a>
+
+        </nav>
+        <h2 class="daytitle">Прогноз на завтра · 3 января</h2>
+        <div class="verdict"><span class="verdict-badge" data-v="mid">Средне · 54</span><span class="verdict-note">предварительно</span></div>
+        <div class="day-text">
+          <p>Погода для рыбалки становится мягче, но ветер усиливается, особенно во второй половине дня. Атмосферное давление растёт постепенно; выбирайте защищённые участки и надёжный лёд.</p>
+          <p><strong>Хищник. </strong>  Судак и берш могут выходить кормиться в сумерках, окунь — на бровках. Погода для рыбалки на щуку переменчива, ставьте жерлицы только на безопасном льду.</p>
+          <p><strong>Мирная рыба. </strong>  Плотву и леща стоит искать у глубинных перепадов, прикармливая малыми порциями. На порывах ветра чувствительную снасть лучше укрыть от раскачивания.</p>
+        </div>
+        <h3 class="grouptable-title">Погода для рыбалки</h3>
+        <div class="summary">
+          <div class="summary-hero">
+            <img class="wx-icon" src="/icons/lightmode_03d.svg" alt="" width="56" height="56">
+            <span class="hero-text"><span class="summary-temp summary-temp-range">-17...-8°</span><span class="summary-cond">Облачно</span></span>
+          </div>
+          <div class="summary-grid">
+            <div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_wind.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Ветер</span><span class="s-val">3 м/с</span><span class="s-unit">Южный</span></span></div>
+            <div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_precip.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Осадки</span><span class="s-val">0</span><span class="s-unit">мм</span></span></div>
+            <div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_twilight.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Св. день</span><span class="s-val">7 ч 21 мин</span><span class="s-unit">08:08...15:29</span></span></div>
+            <div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_moon.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Луна</span><span class="s-val">21%</span><span class="s-unit">Убыв. серп</span></span></div>
+          </div>
+        </div>
+        <h3 class="grouptable-title">Плавный рост • высокий фон (антициклон), <span class="press-range">767...769 мм рт. ст.</span></h3>
+        <p class="chart-desc">Плавное повышение (+2 мм рт. ст. за сутки). Высокое давление (768 мм) сдерживает белую рыбу, лучше искать её на течении и в сумерках.</p>
+        <div class="pressure-chart"><canvas class="press-chart" data-values="768,
+767,
+767,
+768,
+768,
+769,
+770,
+772" data-times="00:00|08:00|16:00|24:00" data-labels="Сб, 2|
+Вс, 3|
+Пн, 4" role="img" aria-label="График давления"></canvas></div>
+
+      <section class="periods">
+        <h3 class="daytitle">Активность клёва по периодам</h3>
+        <div class="period-list">
+          <div class="period active">
+            <div class="period-left"><span class="period-name">Утро</span><span class="period-sub">6:00–10:00</span></div>
+            <div class="period-details">Температура: -16°<br/>Ветер: 3 м/с, Южный<br/>Давление: 768 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
+            <span class="period-grade mid">Средне · 53</span>
+          </div>
+          <div class="period">
+            <div class="period-left"><span class="period-name">День</span><span class="period-sub">10:00–16:00</span></div>
+            <div class="period-details">Температура: -13°<br/>Ветер: 4 м/с, Южный<br/>Давление: 768 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
+            <span class="period-grade none">Бесклёвье · 2</span>
+          </div>
+          <div class="period">
+            <div class="period-left"><span class="period-name">Вечер</span><span class="period-sub">16:00–21:00</span></div>
+            <div class="period-details">Температура: -11°<br/>Ветер: 4 м/с, Южный<br/>Давление: 768 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
+            <span class="period-grade mid">Средне · 55</span>
+          </div>
+          <div class="period">
+            <div class="period-left"><span class="period-name">Ночь</span><span class="period-sub">21:00–6:00</span></div>
+            <div class="period-details">Температура: -7°<br/>Ветер: 5 м/с, Южный<br/>Давление: 769 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
+            <span class="period-grade mid">Средне · 56</span>
+          </div>
+        </div>
+        <p class="hint">* Отсчёт периодов начинается с утра — так человеку привычнее, чем делить сутки с ночи.</p>
+      </section>
+
+      <section class="species">      <h3 class="grouptable-title">Прогноз по видам рыбы — на Куйбышевском водохранилище</h3>
+            <div class="species-table">
+        <div class="species-head">
+          <span>Рыба</span><span>Прогноз</span><span>Баллы клёва</span>
+        </div>
+        <div class="species-grid">
+            <div class="species-row"><a class="fish-link" href="#ryba-bersh">Берш</a><span class="badge-mid">Средне</span><span>56</span></div><div class="species-row"><a class="fish-link" href="#ryba-chekhon">Чехонь</a><span class="badge-bad">Слабо</span><span>17</span></div><div class="species-row"><a class="fish-link" href="#ryba-gustera">Густера</a><span class="badge-mid">Средне</span><span>38</span></div><div class="species-row"><a class="fish-link" href="#ryba-karas">Карась</a><span class="badge-none">Бесклёвье</span><span>3</span></div><div class="species-row"><a class="fish-link" href="#ryba-leshch">Лещ</a><span class="badge-mid">Средне</span><span>47</span></div><div class="species-row"><a class="fish-link" href="#ryba-okun">Окунь</a><span class="badge-mid">Средне</span><span>57</span></div><div class="species-row"><a class="fish-link" href="#ryba-plotva">Плотва</a><span class="badge-mid">Средне</span><span>48</span></div><div class="species-row"><a class="fish-link" href="#ryba-sazan">Сазан</a><span class="badge-none">Бесклёвье</span><span>5</span></div><div class="species-row"><a class="fish-link" href="#ryba-shchuka">Щука</a><span class="badge-mid">Средне</span><span>50</span></div><div class="species-row"><a class="fish-link" href="#ryba-som">Сом</a><span class="badge-none">Бесклёвье</span><span>2</span></div><div class="species-row"><a class="fish-link" href="#ryba-sudak">Судак</a><span class="badge-good">Хорошо</span><span>60</span></div><div class="species-row"><a class="fish-link" href="#ryba-zherekh">Жерех</a><span class="badge-bad">Слабо</span><span>19</span></div>
+        </div>
+      </div>
+      <p class="hint">* Показаны только рыбы, встречающиеся на Куйбышевском водохранилище и Волжском бассейне. <a href="#ryby">Подробно о видах рыб</a><br>* Баллы клёва — оценка от 0 до 100.</p></section>
+
+      </section>
+
+      <!-- ======== День 3 ======== -->
+      <section class="daycard" id="den-3">
+        <nav class="daytabs" aria-label="Переход между днями">
+          <a class="tab wknd" href="#den-1"><span>Сб</span><b>2</b></a>
+<a class="tab wknd" href="#den-2"><span>Вс</span><b>3</b></a>
+<a class="tab active" href="#den-3"><span>Пн</span><b>4</b></a>
+<a class="tab" href="#den-4"><span>Вт</span><b>5</b></a>
+<a class="tab" href="#den-5"><span>Ср</span><b>6</b></a>
+<a class="tab" href="#den-6"><span>Чт</span><b>7</b></a>
+<a class="tab" href="#den-7"><span>Пт</span><b>8</b></a>
+
+        </nav>
+        <h2 class="daytitle">Прогноз на 4 января</h2>
+        <div class="verdict"><span class="verdict-badge" data-v="good">Хорошо · 62</span><span class="verdict-note">предварительно</span></div>
+        <div class="day-text">
+          <p>Пасмурная погода для рыбалки и смягчение мороза могут улучшить активность рыбы, однако порывы ветра остаются заметными. Давление повышается, поэтому проверяйте несколько глубин и берегитесь на открытых участках.</p>
+          <p><strong>Хищник. </strong>  Сумерки — перспективное время для судака, берша и окуня; активность хищной рыбы может усилиться на фоне перемены погоды. Используйте приманки, которые сохраняют контроль при ветре.</p>
+          <p><strong>Мирная рыба. </strong>  Лещ и плотва могут проявить себя на глубине, особенно при спокойной подаче насадки. Ищите рыбу сериями лунок, поскольку клёв может быть локальным.</p>
+        </div>
+  <h3 class="grouptable-title">Погода</h3>
+            <div class="summary"><div class="summary-hero"><img class="wx-icon" src="/icons/lightmode_04.svg" alt="" width="56" height="56"><span class="hero-text"><span class="summary-temp summary-temp-range">-8...-4°</span><span class="summary-cond">Пасмурно</span></span></div><div class="summary-grid"><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_wind.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Ветер</span><span class="s-val">5 м/с</span><span class="s-unit">Южный</span></span></div><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_precip.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Осадки</span><span class="s-val">0</span><span class="s-unit">мм</span></span></div><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_twilight.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Св. день</span><span class="s-val">7 ч 23 мин</span><span class="s-unit">08:08...15:30</span></span></div><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_moon.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Луна</span><span class="s-val">13%</span><span class="s-unit">Убыв. серп</span></span></div></div></div>
+        <h3 class="grouptable-title">Плавный рост • высокий фон (антициклон), <span class="press-range">769...773 мм рт. ст.</span></h3>
+        <p class="chart-desc">Плавное повышение (+4 мм рт. ст. за сутки). Высокое давление (771 мм) сдерживает белую рыбу, лучше искать её на течении и в сумерках.</p>
+        <div class="pressure-chart"><canvas class="press-chart" data-values="768,
+768,
+769,
+770,
+772,
+773,
+775,
+775" data-times="00:00|08:00|16:00|24:00" data-labels="Вс, 3|
+Пн, 4|
+Вт, 5" role="img" aria-label="График давления"></canvas></div>
+
+      <section class="periods">
+        <h3 class="daytitle">Активность клёва по периодам</h3>
+        <div class="period-list">
+          <div class="period active">
+            <div class="period-left"><span class="period-name">Утро</span><span class="period-sub">6:00–10:00</span></div>
+            <div class="period-details">Температура: -5°<br/>Ветер: 5 м/с, Южный<br/>Давление: 770 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
+            <span class="period-grade mid">Средне · 59</span>
+          </div>
+          <div class="period">
+            <div class="period-left"><span class="period-name">День</span><span class="period-sub">10:00–16:00</span></div>
+            <div class="period-details">Температура: -4°<br/>Ветер: 5 м/с, Южный<br/>Давление: 771 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
+            <span class="period-grade none">Бесклёвье · 3</span>
+          </div>
+          <div class="period">
+            <div class="period-left"><span class="period-name">Вечер</span><span class="period-sub">16:00–21:00</span></div>
+            <div class="period-details">Температура: -5°<br/>Ветер: 4 м/с, Южный<br/>Давление: 772 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
+            <span class="period-grade good">Хорошо · 62</span>
+          </div>
+          <div class="period">
+            <div class="period-left"><span class="period-name">Ночь</span><span class="period-sub">21:00–6:00</span></div>
+            <div class="period-details">Температура: -6°<br/>Ветер: 3 м/с, Южный<br/>Давление: 773 мм рт. ст., Плавно растёт (+2 мм) — рыба постепенно адаптируется</div>
             <span class="period-grade good">Хорошо · 65</span>
           </div>
         </div>
@@ -356,166 +515,7 @@
           <span>Рыба</span><span>Прогноз</span><span>Баллы клёва</span>
         </div>
         <div class="species-grid">
-            <div class="species-row"><a class="fish-link" href="#ryba-sudak">Судак</a><span class="badge-good">Хорошо</span><span>72</span></div><div class="species-row"><a class="fish-link" href="#ryba-leshch">Лещ</a><span class="badge-mid">Средне</span><span>58</span></div><div class="species-row"><a class="fish-link" href="#ryba-okun">Окунь</a><span class="badge-good">Хорошо</span><span>64</span></div><div class="species-row"><a class="fish-link" href="#ryba-shchuka">Щука</a><span class="badge-good">Хорошо</span><span>60</span></div><div class="species-row"><a class="fish-link" href="#ryba-bersh">Берш</a><span class="badge-good">Хорошо</span><span>68</span></div><div class="species-row"><a class="fish-link" href="#ryba-plotva">Плотва</a><span class="badge-good">Хорошо</span><span>62</span></div><div class="species-row"><a class="fish-link" href="#ryba-sazan">Сазан</a><span class="badge-none">Бесклёвье</span><span>8</span></div><div class="species-row"><a class="fish-link" href="#ryba-karas">Карась</a><span class="badge-none">Бесклёвье</span><span>9</span></div><div class="species-row"><a class="fish-link" href="#ryba-som">Сом</a><span class="badge-none">Бесклёвье</span><span>7</span></div><div class="species-row"><a class="fish-link" href="#ryba-zherekh">Жерех</a><span class="badge-bad">Слабо</span><span>18</span></div><div class="species-row"><a class="fish-link" href="#ryba-gustera">Густера</a><span class="badge-mid">Средне</span><span>55</span></div><div class="species-row"><a class="fish-link" href="#ryba-chekhon">Чехонь</a><span class="badge-mid">Средне</span><span>52</span></div>
-        </div>
-      </div>
-      <p class="hint">* Показаны только рыбы, встречающиеся на Куйбышевском водохранилище и Волжском бассейне. <a href="#ryby">Подробно о видах рыб</a><br>* Баллы клёва — оценка от 0 до 100.</p></section>
-
-      </section>
-
-      <!-- ======== День 2 ======== -->
-      <section class="daycard" id="den-2">
-        <nav class="daytabs" aria-label="Переход между днями">
-          <a class="tab" href="#den-1"><span>Чт</span><b>31</b></a>
-<a class="tab active" href="#den-2"><span>Пт</span><b>1</b></a>
-<a class="tab wknd" href="#den-3"><span>Сб</span><b>2</b></a>
-<a class="tab wknd" href="#den-4"><span>Вс</span><b>3</b></a>
-<a class="tab" href="#den-5"><span>Пн</span><b>4</b></a>
-<a class="tab" href="#den-6"><span>Вт</span><b>5</b></a>
-<a class="tab" href="#den-7"><span>Ср</span><b>6</b></a>
-
-        </nav>
-        <h2 class="daytitle">Прогноз на завтра · 1 января</h2>
-        <div class="verdict"><span class="verdict-badge" data-v="good">Хорошо · 60</span><span class="verdict-note">предварительно</span></div>
-        <div class="day-text">
-          <p>Ветер стихает до штиля, а небо постепенно проясняется к ночи, формируя благоприятную погоду для рыбалки. Нормальное давление для рыбалки зимой держится на верхней границе, заставляя плотву капризничать и прижиматься ко дну. Лучшее время для выхода на лёд — вечерние сумерки при слабом остывании воздуха.</p>
-          <p><strong>Хищник. </strong>  Активность клёва судака повышается ночью при штиле и падающей облачности, когда стихает шум на льду. Щука пассивна на фоне высокого барометра, требует деликатной подачи балансира у коряжника.</p>
-          <p><strong>Мирная рыба. </strong>  Высокое давление прижимает леща ко дну, кормёжка вялая и короткая. Густера отзывается только на максимально деликатную игру в полводы при полном отсутствии ветра.</p>
-        </div>
-        <h3 class="grouptable-title">Погода для рыбалки</h3>
-        <div class="summary">
-          <div class="summary-hero">
-            <img class="wx-icon" src="/icons/lightmode_04.svg" alt="" width="56" height="56">
-            <span class="hero-text"><span class="summary-temp summary-temp-range">-14...-8°</span><span class="summary-cond">Пасмурно</span></span>
-          </div>
-          <div class="summary-grid">
-            <div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_wind.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Ветер</span><span class="s-val">2 м/с</span><span class="s-unit">Ю-Восточный</span></span></div>
-            <div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_precip.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Осадки</span><span class="s-val">0</span><span class="s-unit">мм</span></span></div>
-            <div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_twilight.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Св. день</span><span class="s-val">7 ч 18 мин</span><span class="s-unit">08:09...15:27</span></span></div>
-            <div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_moon.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Луна</span><span class="s-val">40%</span><span class="s-unit">Убыв. серп</span></span></div>
-          </div>
-        </div>
-        <h3 class="grouptable-title">Плавное повышение • благоприятное давление для рыбалки, <span class="press-range">766...769 мм рт. ст.</span></h3>
-        <p class="chart-desc">Умеренный рост барометра (+3 мм рт. ст.) формирует благоприятное атмосферное давление для рыбалки. Подводные обитатели постепенно адаптируются и выходят на кормовые столы в утренние и дневные часы.</p>
-        <div class="pressure-chart"><canvas class="press-chart" data-values="762,
-765,
-766,
-768,
-768,
-769,
-770,
-769" data-times="00:00|08:00|16:00|24:00" data-labels="Чт, 31|
-Пт, 1|
-Сб, 2" role="img" aria-label="График давления"></canvas></div>
-
-      <section class="periods">
-        <h3 class="daytitle">Активность клёва по периодам</h3>
-        <div class="period-list">
-          <div class="period active">
-            <div class="period-left"><span class="period-name">Утро</span><span class="period-sub">6:00–10:00</span></div>
-            <div class="period-details">Температура: -10°<br/>Ветер: 3 м/с, Ю-Восточный<br/>Давление: 767 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
-            <span class="period-grade mid">Средне · 58</span>
-          </div>
-          <div class="period">
-            <div class="period-left"><span class="period-name">День</span><span class="period-sub">10:00–16:00</span></div>
-            <div class="period-details">Температура: -10°<br/>Ветер: 2 м/с, Ю-Восточный<br/>Давление: 768 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
-            <span class="period-grade good">Хорошо · 60</span>
-          </div>
-          <div class="period">
-            <div class="period-left"><span class="period-name">Вечер</span><span class="period-sub">16:00–21:00</span></div>
-            <div class="period-details">Температура: -12°<br/>Ветер: 2 м/с, Ю-Восточный<br/>Давление: 769 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
-            <span class="period-grade good">Хорошо · 62</span>
-          </div>
-          <div class="period">
-            <div class="period-left"><span class="period-name">Ночь</span><span class="period-sub">21:00–6:00</span></div>
-            <div class="period-details">Температура: -14°<br/>Ветер: 1 м/с, Ю-Восточный<br/>Давление: 769 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
-            <span class="period-grade good">Хорошо · 64</span>
-          </div>
-        </div>
-        <p class="hint">* Отсчёт периодов начинается с утра — так человеку привычнее, чем делить сутки с ночи.</p>
-      </section>
-
-      <section class="species">      <h3 class="grouptable-title">Прогноз по видам рыбы — на Куйбышевском водохранилище</h3>
-            <div class="species-table">
-        <div class="species-head">
-          <span>Рыба</span><span>Прогноз</span><span>Баллы клёва</span>
-        </div>
-        <div class="species-grid">
-            <div class="species-row"><a class="fish-link" href="#ryba-sudak">Судак</a><span class="badge-good">Хорошо</span><span>70</span></div><div class="species-row"><a class="fish-link" href="#ryba-leshch">Лещ</a><span class="badge-mid">Средне</span><span>52</span></div><div class="species-row"><a class="fish-link" href="#ryba-okun">Окунь</a><span class="badge-mid">Средне</span><span>58</span></div><div class="species-row"><a class="fish-link" href="#ryba-shchuka">Щука</a><span class="badge-mid">Средне</span><span>54</span></div><div class="species-row"><a class="fish-link" href="#ryba-bersh">Берш</a><span class="badge-good">Хорошо</span><span>66</span></div><div class="species-row"><a class="fish-link" href="#ryba-plotva">Плотва</a><span class="badge-mid">Средне</span><span>55</span></div><div class="species-row"><a class="fish-link" href="#ryba-sazan">Сазан</a><span class="badge-none">Бесклёвье</span><span>8</span></div><div class="species-row"><a class="fish-link" href="#ryba-karas">Карась</a><span class="badge-none">Бесклёвье</span><span>9</span></div><div class="species-row"><a class="fish-link" href="#ryba-som">Сом</a><span class="badge-none">Бесклёвье</span><span>7</span></div><div class="species-row"><a class="fish-link" href="#ryba-zherekh">Жерех</a><span class="badge-bad">Слабо</span><span>16</span></div><div class="species-row"><a class="fish-link" href="#ryba-gustera">Густера</a><span class="badge-mid">Средне</span><span>50</span></div><div class="species-row"><a class="fish-link" href="#ryba-chekhon">Чехонь</a><span class="badge-mid">Средне</span><span>48</span></div>
-        </div>
-      </div>
-      <p class="hint">* Показаны только рыбы, встречающиеся на Куйбышевском водохранилище и Волжском бассейне. <a href="#ryby">Подробно о видах рыб</a><br>* Баллы клёва — оценка от 0 до 100.</p></section>
-
-      </section>
-
-      <!-- ======== День 3 ======== -->
-      <section class="daycard" id="den-3">
-        <nav class="daytabs" aria-label="Переход между днями">
-          <a class="tab" href="#den-1"><span>Чт</span><b>31</b></a>
-<a class="tab" href="#den-2"><span>Пт</span><b>1</b></a>
-<a class="tab active wknd" href="#den-3"><span>Сб</span><b>2</b></a>
-<a class="tab wknd" href="#den-4"><span>Вс</span><b>3</b></a>
-<a class="tab" href="#den-5"><span>Пн</span><b>4</b></a>
-<a class="tab" href="#den-6"><span>Вт</span><b>5</b></a>
-<a class="tab" href="#den-7"><span>Ср</span><b>6</b></a>
-
-        </nav>
-        <h2 class="daytitle">Прогноз на 2 января</h2>
-        <div class="verdict"><span class="verdict-badge" data-v="mid">Средне · 48</span><span class="verdict-note">предварительно</span></div>
-        <div class="day-text">
-          <p>В первый день года вдарит крепкий мороз до -17 °C при абсолютно ясном небе и мёртвом штиле. Глухозимье вступает в права: кислородный режим на мелководье ухудшается, рыба массово скатывается в зимовальные ямы. Активность клёва рыбы будет минимальной, спасает только полное отсутствие ветра, позволяющее долго сидеть на лунке.</p>
-          <p><strong>Хищник. </strong>  Давление для рыбалки на щуку слишком высокое и стабильное — хищник стоит в глухом коряжнике и не выходит на полив. Берш кратковременно появляется на русловом свале лишь в обед при слабом прогреве.</p>
-          <p><strong>Мирная рыба. </strong>  Крепкий мороз и ясное небо вводят мирную рыбу в оцепенение, метаболизм замедляется. Лещ стоит на ямах практически неподвижно и не реагирует на прикормку мотылём.</p>
-        </div>
-  <h3 class="grouptable-title">Погода</h3>
-            <div class="summary"><div class="summary-hero"><img class="wx-icon" src="/icons/lightmode_01d.svg" alt="" width="56" height="56"><span class="hero-text"><span class="summary-temp summary-temp-range">-17...-13°</span><span class="summary-cond">Ясно</span></span></div><div class="summary-grid"><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_wind.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Ветер</span><span class="s-val">1 м/с</span><span class="s-unit">Ю-Восточный</span></span></div><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_precip.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Осадки</span><span class="s-val">0</span><span class="s-unit">мм</span></span></div><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_twilight.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Св. день</span><span class="s-val">7 ч 20 мин</span><span class="s-unit">08:08...15:28</span></span></div><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_moon.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Луна</span><span class="s-val">30%</span><span class="s-unit">Убыв. серп</span></span></div></div></div>
-        <h3 class="grouptable-title">Высокое давление для рыбалки • стабильный фон, <span class="press-range">769...769 мм рт. ст.</span></h3>
-        <p class="chart-desc">Барометр держится ровно (769 мм рт. ст.), но высокое давление для рыбалки заставляет мирную рыбу держаться вполводы. Лучшие шансы — на глубоких участках с течением и в сумеречные часы.</p>
-        <div class="pressure-chart"><canvas class="press-chart" data-values="768,
-768,
-769,
-770,
-769,
-769,
-768,
-767" data-times="00:00|08:00|16:00|24:00" data-labels="Пт, 1|
-Сб, 2|
-Вс, 3" role="img" aria-label="График давления"></canvas></div>
-
-      <section class="periods">
-        <h3 class="daytitle">Активность клёва по периодам</h3>
-        <div class="period-list">
-          <div class="period active">
-            <div class="period-left"><span class="period-name">Утро</span><span class="period-sub">6:00–10:00</span></div>
-            <div class="period-details">Температура: -16°<br/>Ветер: 1 м/с, Ю-Восточный<br/>Давление: 770 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
-            <span class="period-grade mid">Средне · 45</span>
-          </div>
-          <div class="period">
-            <div class="period-left"><span class="period-name">День</span><span class="period-sub">10:00–16:00</span></div>
-            <div class="period-details">Температура: -14°<br/>Ветер: 1 м/с, Ю-Восточный<br/>Давление: 770 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
-            <span class="period-grade mid">Средне · 50</span>
-          </div>
-          <div class="period">
-            <div class="period-left"><span class="period-name">Вечер</span><span class="period-sub">16:00–21:00</span></div>
-            <div class="period-details">Температура: -15°<br/>Ветер: 1 м/с, Ю-Восточный<br/>Давление: 769 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
-            <span class="period-grade mid">Средне · 48</span>
-          </div>
-          <div class="period">
-            <div class="period-left"><span class="period-name">Ночь</span><span class="period-sub">21:00–6:00</span></div>
-            <div class="period-details">Температура: -17°<br/>Ветер: 1 м/с, Ю-Восточный<br/>Давление: 769 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
-            <span class="period-grade mid">Средне · 46</span>
-          </div>
-        </div>
-        <p class="hint">* Отсчёт периодов начинается с утра — так человеку привычнее, чем делить сутки с ночи.</p>
-      </section>
-
-      <section class="species">      <h3 class="grouptable-title">Прогноз по видам рыбы — на Куйбышевском водохранилище</h3>
-            <div class="species-table">
-        <div class="species-head">
-          <span>Рыба</span><span>Прогноз</span><span>Баллы клёва</span>
-        </div>
-        <div class="species-grid">
-            <div class="species-row"><a class="fish-link" href="#ryba-sudak">Судак</a><span class="badge-mid">Средне</span><span>52</span></div><div class="species-row"><a class="fish-link" href="#ryba-leshch">Лещ</a><span class="badge-mid">Средне</span><span>42</span></div><div class="species-row"><a class="fish-link" href="#ryba-okun">Окунь</a><span class="badge-mid">Средне</span><span>46</span></div><div class="species-row"><a class="fish-link" href="#ryba-shchuka">Щука</a><span class="badge-mid">Средне</span><span>40</span></div><div class="species-row"><a class="fish-link" href="#ryba-bersh">Берш</a><span class="badge-mid">Средне</span><span>50</span></div><div class="species-row"><a class="fish-link" href="#ryba-plotva">Плотва</a><span class="badge-mid">Средне</span><span>44</span></div><div class="species-row"><a class="fish-link" href="#ryba-sazan">Сазан</a><span class="badge-none">Бесклёвье</span><span>7</span></div><div class="species-row"><a class="fish-link" href="#ryba-karas">Карась</a><span class="badge-none">Бесклёвье</span><span>8</span></div><div class="species-row"><a class="fish-link" href="#ryba-som">Сом</a><span class="badge-none">Бесклёвье</span><span>6</span></div><div class="species-row"><a class="fish-link" href="#ryba-zherekh">Жерех</a><span class="badge-none">Бесклёвье</span><span>14</span></div><div class="species-row"><a class="fish-link" href="#ryba-gustera">Густера</a><span class="badge-mid">Средне</span><span>40</span></div><div class="species-row"><a class="fish-link" href="#ryba-chekhon">Чехонь</a><span class="badge-mid">Средне</span><span>38</span></div>
+            <div class="species-row"><a class="fish-link" href="#ryba-bersh">Берш</a><span class="badge-good">Хорошо</span><span>62</span></div><div class="species-row"><a class="fish-link" href="#ryba-chekhon">Чехонь</a><span class="badge-bad">Слабо</span><span>20</span></div><div class="species-row"><a class="fish-link" href="#ryba-gustera">Густера</a><span class="badge-mid">Средне</span><span>42</span></div><div class="species-row"><a class="fish-link" href="#ryba-karas">Карась</a><span class="badge-none">Бесклёвье</span><span>4</span></div><div class="species-row"><a class="fish-link" href="#ryba-leshch">Лещ</a><span class="badge-mid">Средне</span><span>51</span></div><div class="species-row"><a class="fish-link" href="#ryba-okun">Окунь</a><span class="badge-good">Хорошо</span><span>63</span></div><div class="species-row"><a class="fish-link" href="#ryba-plotva">Плотва</a><span class="badge-mid">Средне</span><span>52</span></div><div class="species-row"><a class="fish-link" href="#ryba-sazan">Сазан</a><span class="badge-none">Бесклёвье</span><span>6</span></div><div class="species-row"><a class="fish-link" href="#ryba-shchuka">Щука</a><span class="badge-mid">Средне</span><span>55</span></div><div class="species-row"><a class="fish-link" href="#ryba-som">Сом</a><span class="badge-none">Бесклёвье</span><span>2</span></div><div class="species-row"><a class="fish-link" href="#ryba-sudak">Судак</a><span class="badge-good">Хорошо</span><span>66</span></div><div class="species-row"><a class="fish-link" href="#ryba-zherekh">Жерех</a><span class="badge-bad">Слабо</span><span>21</span></div>
         </div>
       </div>
       <p class="hint">* Показаны только рыбы, встречающиеся на Куйбышевском водохранилище и Волжском бассейне. <a href="#ryby">Подробно о видах рыб</a><br>* Баллы клёва — оценка от 0 до 100.</p></section>
@@ -525,59 +525,59 @@
       <!-- ======== День 4 ======== -->
       <section class="daycard" id="den-4">
         <nav class="daytabs" aria-label="Переход между днями">
-          <a class="tab" href="#den-1"><span>Чт</span><b>31</b></a>
-<a class="tab" href="#den-2"><span>Пт</span><b>1</b></a>
-<a class="tab wknd" href="#den-3"><span>Сб</span><b>2</b></a>
-<a class="tab active wknd" href="#den-4"><span>Вс</span><b>3</b></a>
-<a class="tab" href="#den-5"><span>Пн</span><b>4</b></a>
-<a class="tab" href="#den-6"><span>Вт</span><b>5</b></a>
-<a class="tab" href="#den-7"><span>Ср</span><b>6</b></a>
+          <a class="tab wknd" href="#den-1"><span>Сб</span><b>2</b></a>
+<a class="tab wknd" href="#den-2"><span>Вс</span><b>3</b></a>
+<a class="tab" href="#den-3"><span>Пн</span><b>4</b></a>
+<a class="tab active" href="#den-4"><span>Вт</span><b>5</b></a>
+<a class="tab" href="#den-5"><span>Ср</span><b>6</b></a>
+<a class="tab" href="#den-6"><span>Чт</span><b>7</b></a>
+<a class="tab" href="#den-7"><span>Пт</span><b>8</b></a>
 
         </nav>
-        <h2 class="daytitle">Прогноз клёва на 3 января</h2>
-        <div class="verdict"><span class="verdict-badge" data-v="mid">Средне · 42</span><span class="verdict-note">предварительно</span></div>
+        <h2 class="daytitle">Прогноз клёва на 5 января</h2>
+        <div class="verdict"><span class="verdict-badge" data-v="good">Хорошо · 68</span><span class="verdict-note">предварительно</span></div>
         <div class="day-text">
-          <p>Утром столбик термометра опустится до -18 °C — это тяжёлый день для сезона даже при полном штиле и ясном небе. Рыба стоит в глубоких горизонтах и почти не питается, экономя кислород и энергию. Короткий выход возможен лишь днём на короткое время при слабом прогреве воды подо льдом.</p>
-          <p><strong>Хищник. </strong>  В крепкий мороз судак и берш забиваются в глубокие русловые ямы и почти не двигаются. Короткий выход окуня возможен только в самые тёплые дневные часы на слабом течении.</p>
-          <p><strong>Мирная рыба. </strong>  Метаболизм плотвы и леща замедлен до предела из-за экстремального холода и высокого давления. Кормовые столы пусты, рыба не поднимается выше дна и игнорирует насадку.</p>
+          <p>В Куйбышевском водохранилище ожидается более спокойная зимняя погода: ветер ослабевает, давление почти стабильно. Это один из наиболее удобных дней для поиска рыбы на льду; перед выходом обязательно оцените его прочность.</p>
+          <p><strong>Хищник. </strong>  Судак, берш и окунь перспективны на рассвете и вечером у свалов. Клёв хищной рыбы поддержат слабый ветер и отсутствие резких перемен давления.</p>
+          <p><strong>Мирная рыба. </strong>  Лещ, плотва и густера могут кормиться на привычных зимовальных глубинах. Работайте аккуратно: небольшая насадка и умеренная прикормка помогут не насторожить рыбу.</p>
         </div>
   <h3 class="grouptable-title">Погода и лунный календарь рыбака</h3>
-            <div class="summary"><div class="summary-hero"><img class="wx-icon" src="/icons/lightmode_01d.svg" alt="" width="56" height="56"><span class="hero-text"><span class="summary-temp summary-temp-range">-18...-13°</span><span class="summary-cond">Ясно</span></span></div><div class="summary-grid"><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_wind.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Ветер</span><span class="s-val">1 м/с</span><span class="s-unit">Ю-Восточный</span></span></div><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_precip.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Осадки</span><span class="s-val">0</span><span class="s-unit">мм</span></span></div><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_twilight.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Св. день</span><span class="s-val">7 ч 21 мин</span><span class="s-unit">08:08...15:29</span></span></div><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_moon.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Луна</span><span class="s-val">21%</span><span class="s-unit">Убыв. серп</span></span></div></div></div>
-        <h3 class="grouptable-title">Плавное снижение • нормальное давление для рыбалки, <span class="press-range">769...767 мм рт. ст.</span></h3>
-        <p class="chart-desc">Наблюдается умеренное понижение давления для рыбалки (-2 мм рт. ст.). Такой фон часто оживляет хищную рыбу на бровках и русле, а белая рыба продолжает кормиться в привычных горизонтах.</p>
+            <div class="summary"><div class="summary-hero"><img class="wx-icon" src="/icons/lightmode_03d.svg" alt="" width="56" height="56"><span class="hero-text"><span class="summary-temp summary-temp-range">-11...-5°</span><span class="summary-cond">Облачно</span></span></div><div class="summary-grid"><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_wind.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Ветер</span><span class="s-val">2 м/с</span><span class="s-unit">Южный</span></span></div><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_precip.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Осадки</span><span class="s-val">0</span><span class="s-unit">мм</span></span></div><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_twilight.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Св. день</span><span class="s-val">7 ч 24 мин</span><span class="s-unit">08:07...15:32</span></span></div><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_moon.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Луна</span><span class="s-val">7%</span><span class="s-unit">Убыв. серп</span></span></div></div></div>
+        <h3 class="grouptable-title">Высокое давление для рыбалки • антициклон, <span class="press-range">773...775 мм рт. ст.</span></h3>
+        <p class="chart-desc">Стабильно высокий фон (774 мм рт. ст.) держит белую рыбу вполводы. Лучшие шансы — на участках с течением и в сумерках.</p>
         <div class="pressure-chart"><canvas class="press-chart" data-values="770,
-769,
-769,
-768,
-767,
-767,
-768,
-769" data-times="00:00|08:00|16:00|24:00" data-labels="Сб, 2|
-Вс, 3|
-Пн, 4" role="img" aria-label="График давления"></canvas></div>
+772,
+773,
+775,
+775,
+774,
+773,
+770" data-times="00:00|08:00|16:00|24:00" data-labels="Пн, 4|
+Вт, 5|
+Ср, 6" role="img" aria-label="График давления"></canvas></div>
 
       <section class="periods">
         <h3 class="daytitle">Активность клёва по периодам</h3>
         <div class="period-list">
           <div class="period active">
             <div class="period-left"><span class="period-name">Утро</span><span class="period-sub">6:00–10:00</span></div>
-            <div class="period-details">Температура: -18°<br/>Ветер: 1 м/с, Ю-Восточный<br/>Давление: 768 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
-            <span class="period-grade mid">Средне · 38</span>
+            <div class="period-details">Температура: -9°<br/>Ветер: 2 м/с, Южный<br/>Давление: 774 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
+            <span class="period-grade good">Хорошо · 66</span>
           </div>
           <div class="period">
             <div class="period-left"><span class="period-name">День</span><span class="period-sub">10:00–16:00</span></div>
-            <div class="period-details">Температура: -15°<br/>Ветер: 1 м/с, Ю-Восточный<br/>Давление: 768 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
-            <span class="period-grade mid">Средне · 44</span>
+            <div class="period-details">Температура: -8°<br/>Ветер: 2 м/с, Южный<br/>Давление: 775 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
+            <span class="period-grade none">Бесклёвье · 4</span>
           </div>
           <div class="period">
             <div class="period-left"><span class="period-name">Вечер</span><span class="period-sub">16:00–21:00</span></div>
-            <div class="period-details">Температура: -15°<br/>Ветер: 2 м/с, Ю-Восточный<br/>Давление: 767 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
-            <span class="period-grade mid">Средне · 42</span>
+            <div class="period-details">Температура: -10°<br/>Ветер: 2 м/с, Южный<br/>Давление: 775 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
+            <span class="period-grade good">Хорошо · 66</span>
           </div>
           <div class="period">
             <div class="period-left"><span class="period-name">Ночь</span><span class="period-sub">21:00–6:00</span></div>
-            <div class="period-details">Температура: -12°<br/>Ветер: 3 м/с, Южный<br/>Давление: 767 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
-            <span class="period-grade mid">Средне · 40</span>
+            <div class="period-details">Температура: -12°<br/>Ветер: 2 м/с, Южный<br/>Давление: 774 мм рт. ст., Плавно снижается (-2 мм) — шанс на выход хищника</div>
+            <span class="period-grade good">Хорошо · 67</span>
           </div>
         </div>
         <p class="hint">* Отсчёт периодов начинается с утра — так человеку привычнее, чем делить сутки с ночи.</p>
@@ -589,7 +589,7 @@
           <span>Рыба</span><span>Прогноз</span><span>Баллы клёва</span>
         </div>
         <div class="species-grid">
-            <div class="species-row"><a class="fish-link" href="#ryba-sudak">Судак</a><span class="badge-mid">Средне</span><span>46</span></div><div class="species-row"><a class="fish-link" href="#ryba-leshch">Лещ</a><span class="badge-mid">Средне</span><span>38</span></div><div class="species-row"><a class="fish-link" href="#ryba-okun">Окунь</a><span class="badge-mid">Средне</span><span>42</span></div><div class="species-row"><a class="fish-link" href="#ryba-shchuka">Щука</a><span class="badge-mid">Средне</span><span>36</span></div><div class="species-row"><a class="fish-link" href="#ryba-bersh">Берш</a><span class="badge-mid">Средне</span><span>44</span></div><div class="species-row"><a class="fish-link" href="#ryba-plotva">Плотва</a><span class="badge-mid">Средне</span><span>40</span></div><div class="species-row"><a class="fish-link" href="#ryba-sazan">Сазан</a><span class="badge-none">Бесклёвье</span><span>7</span></div><div class="species-row"><a class="fish-link" href="#ryba-karas">Карась</a><span class="badge-none">Бесклёвье</span><span>8</span></div><div class="species-row"><a class="fish-link" href="#ryba-som">Сом</a><span class="badge-none">Бесклёвье</span><span>6</span></div><div class="species-row"><a class="fish-link" href="#ryba-zherekh">Жерех</a><span class="badge-none">Бесклёвье</span><span>12</span></div><div class="species-row"><a class="fish-link" href="#ryba-gustera">Густера</a><span class="badge-mid">Средне</span><span>36</span></div><div class="species-row"><a class="fish-link" href="#ryba-chekhon">Чехонь</a><span class="badge-mid">Средне</span><span>34</span></div>
+            <div class="species-row"><a class="fish-link" href="#ryba-bersh">Берш</a><span class="badge-good">Хорошо</span><span>65</span></div><div class="species-row"><a class="fish-link" href="#ryba-chekhon">Чехонь</a><span class="badge-bad">Слабо</span><span>19</span></div><div class="species-row"><a class="fish-link" href="#ryba-gustera">Густера</a><span class="badge-mid">Средне</span><span>45</span></div><div class="species-row"><a class="fish-link" href="#ryba-karas">Карась</a><span class="badge-none">Бесклёвье</span><span>4</span></div><div class="species-row"><a class="fish-link" href="#ryba-leshch">Лещ</a><span class="badge-mid">Средне</span><span>56</span></div><div class="species-row"><a class="fish-link" href="#ryba-okun">Окунь</a><span class="badge-good">Хорошо</span><span>65</span></div><div class="species-row"><a class="fish-link" href="#ryba-plotva">Плотва</a><span class="badge-mid">Средне</span><span>57</span></div><div class="species-row"><a class="fish-link" href="#ryba-sazan">Сазан</a><span class="badge-none">Бесклёвье</span><span>6</span></div><div class="species-row"><a class="fish-link" href="#ryba-shchuka">Щука</a><span class="badge-mid">Средне</span><span>58</span></div><div class="species-row"><a class="fish-link" href="#ryba-som">Сом</a><span class="badge-none">Бесклёвье</span><span>2</span></div><div class="species-row"><a class="fish-link" href="#ryba-sudak">Судак</a><span class="badge-good">Хорошо</span><span>68</span></div><div class="species-row"><a class="fish-link" href="#ryba-zherekh">Жерех</a><span class="badge-bad">Слабо</span><span>22</span></div>
         </div>
       </div>
       <p class="hint">* Показаны только рыбы, встречающиеся на Куйбышевском водохранилище и Волжском бассейне. <a href="#ryby">Подробно о видах рыб</a><br>* Баллы клёва — оценка от 0 до 100.</p></section>
@@ -599,59 +599,59 @@
       <!-- ======== День 5 ======== -->
       <section class="daycard" id="den-5">
         <nav class="daytabs" aria-label="Переход между днями">
-          <a class="tab" href="#den-1"><span>Чт</span><b>31</b></a>
-<a class="tab" href="#den-2"><span>Пт</span><b>1</b></a>
-<a class="tab wknd" href="#den-3"><span>Сб</span><b>2</b></a>
-<a class="tab wknd" href="#den-4"><span>Вс</span><b>3</b></a>
-<a class="tab active" href="#den-5"><span>Пн</span><b>4</b></a>
-<a class="tab" href="#den-6"><span>Вт</span><b>5</b></a>
-<a class="tab" href="#den-7"><span>Ср</span><b>6</b></a>
+          <a class="tab wknd" href="#den-1"><span>Сб</span><b>2</b></a>
+<a class="tab wknd" href="#den-2"><span>Вс</span><b>3</b></a>
+<a class="tab" href="#den-3"><span>Пн</span><b>4</b></a>
+<a class="tab" href="#den-4"><span>Вт</span><b>5</b></a>
+<a class="tab active" href="#den-5"><span>Ср</span><b>6</b></a>
+<a class="tab" href="#den-6"><span>Чт</span><b>7</b></a>
+<a class="tab" href="#den-7"><span>Пт</span><b>8</b></a>
 
         </nav>
-        <h2 class="daytitle">Прогноз клёва на 4 января</h2>
+        <h2 class="daytitle">Прогноз клёва на 6 января</h2>
         <div class="verdict"><span class="verdict-badge" data-v="mid">Средне · 56</span><span class="verdict-note">предварительно</span></div>
         <div class="day-text">
-          <p>Начинается потепление до -9 °C, небо затянет плотной облачностью, а южный ветер усилится до 4 м/с с порывами. Благоприятное давление для рыбалки пойдёт вверх, что разбудит хищника на бровках, но добавит шума на льду. Мирная рыба отзовётся на оттепель лишь к вечеру, когда стихнут порывы ветра.</p>
-          <p><strong>Хищник. </strong>  Повышение давления для рыбалки на щуку провоцирует её на короткий выход в пасмурную погоду у кромки растительности. Судак отзовётся на потепление ближе к закату у нижних русловых бровок.</p>
-          <p><strong>Мирная рыба. </strong>  Оттепель начинает будить густеру и чехонь на средних глубинах, где улучшается кислородный режим. Лещ по-прежнему держится ям, но к вечеру даёт первые уверенные подъёмы кивка на стоячую мормышку.</p>
+          <p>Давление заметно снижается, а мороз усиливается; активность клёва рыбы может стать неравномерной. Лунный прогноз клёва не отменяет влияния погоды: лучше планировать короткие выходы и искать рыбу на проверенных точках.</p>
+          <p><strong>Хищник. </strong>  Кратковременный выход судака и берша возможен вечером, окуня — у укрытий. Давление для рыбалки на щуку падает, но резких поклёвок ожидать не стоит.</p>
+          <p><strong>Мирная рыба. </strong>  Мирная рыба может кормиться короткими периодами, поэтому прикормку подавайте понемногу. Леща и плотву ищите на глубине, меняя горизонт при отсутствии поклёвок.</p>
         </div>
   <h3 class="grouptable-title">Погода для рыбалки</h3>
-            <div class="summary"><div class="summary-hero"><img class="wx-icon" src="/icons/lightmode_04.svg" alt="" width="56" height="56"><span class="hero-text"><span class="summary-temp summary-temp-range">-12...-8°</span><span class="summary-cond">Пасмурно</span></span></div><div class="summary-grid"><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_wind.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Ветер</span><span class="s-val">4 м/с</span><span class="s-unit">Южный</span></span></div><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_precip.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Осадки</span><span class="s-val">0</span><span class="s-unit">мм</span></span></div><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_twilight.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Св. день</span><span class="s-val">7 ч 23 мин</span><span class="s-unit">08:08...15:30</span></span></div><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_moon.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Луна</span><span class="s-val">13%</span><span class="s-unit">Убыв. серп</span></span></div></div></div>
-        <h3 class="grouptable-title">Плавное повышение • благоприятное давление для рыбалки, <span class="press-range">767...771 мм рт. ст.</span></h3>
-        <p class="chart-desc">Умеренный рост барометра (+4 мм рт. ст.) формирует благоприятное атмосферное давление для рыбалки. Подводные обитатели постепенно адаптируются и выходят на кормовые столы в утренние и дневные часы.</p>
-        <div class="pressure-chart"><canvas class="press-chart" data-values="768,
-767,
-767,
+            <div class="summary"><div class="summary-hero"><img class="wx-icon" src="/icons/lightmode_03d.svg" alt="" width="56" height="56"><span class="hero-text"><span class="summary-temp summary-temp-range">-12...-10°</span><span class="summary-cond">Облачно</span></span></div><div class="summary-grid"><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_wind.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Ветер</span><span class="s-val">2 м/с</span><span class="s-unit">Южный</span></span></div><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_precip.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Осадки</span><span class="s-val">0</span><span class="s-unit">мм</span></span></div><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_twilight.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Св. день</span><span class="s-val">7 ч 26 мин</span><span class="s-unit">08:07...15:33</span></span></div><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_moon.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Луна</span><span class="s-val">2%</span><span class="s-unit">Убыв. серп</span></span></div></div></div>
+        <h3 class="grouptable-title">Плавное снижение • высокий фон (антициклон), <span class="press-range">769...774 мм рт. ст.</span></h3>
+        <p class="chart-desc">Плавное понижение (-5 мм рт. ст. за сутки). На фоне высокого давления (772 мм) мирная рыба держится выше дна, но спад активизирует хищника.</p>
+        <div class="pressure-chart"><canvas class="press-chart" data-values="775,
+775,
+774,
+773,
+770,
 768,
-769,
-771,
-772,
-773" data-times="00:00|08:00|16:00|24:00" data-labels="Вс, 3|
-Пн, 4|
-Вт, 5" role="img" aria-label="График давления"></canvas></div>
+767,
+765" data-times="00:00|08:00|16:00|24:00" data-labels="Вт, 5|
+Ср, 6|
+Чт, 7" role="img" aria-label="График давления"></canvas></div>
 
       <section class="periods">
         <h3 class="daytitle">Активность клёва по периодам</h3>
         <div class="period-list">
           <div class="period active">
             <div class="period-left"><span class="period-name">Утро</span><span class="period-sub">6:00–10:00</span></div>
-            <div class="period-details">Температура: -11°<br/>Ветер: 3 м/с, Южный<br/>Давление: 768 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
-            <span class="period-grade mid">Средне · 52</span>
+            <div class="period-details">Температура: -12°<br/>Ветер: 3 м/с, Южный<br/>Давление: 773 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
+            <span class="period-grade mid">Средне · 54</span>
           </div>
           <div class="period">
             <div class="period-left"><span class="period-name">День</span><span class="period-sub">10:00–16:00</span></div>
-            <div class="period-details">Температура: -9°<br/>Ветер: 4 м/с, Южный<br/>Давление: 769 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
-            <span class="period-grade mid">Средне · 56</span>
+            <div class="period-details">Температура: -11°<br/>Ветер: 2 м/с, Южный<br/>Давление: 772 мм рт. ст., Плавно снижается (-2 мм) — шанс на выход хищника</div>
+            <span class="period-grade none">Бесклёвье · 5</span>
           </div>
           <div class="period">
             <div class="period-left"><span class="period-name">Вечер</span><span class="period-sub">16:00–21:00</span></div>
-            <div class="period-details">Температура: -9°<br/>Ветер: 4 м/с, Южный<br/>Давление: 770 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
-            <span class="period-grade mid">Средне · 58</span>
+            <div class="period-details">Температура: -11°<br/>Ветер: 1 м/с, Южный<br/>Давление: 770 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
+            <span class="period-grade mid">Средне · 56</span>
           </div>
           <div class="period">
             <div class="period-left"><span class="period-name">Ночь</span><span class="period-sub">21:00–6:00</span></div>
-            <div class="period-details">Температура: -8°<br/>Ветер: 4 м/с, Южный<br/>Давление: 771 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
-            <span class="period-grade mid">Средне · 54</span>
+            <div class="period-details">Температура: -12°<br/>Ветер: 1 м/с, Южный<br/>Давление: 768 мм рт. ст., Плавно снижается (-2 мм) — шанс на выход хищника</div>
+            <span class="period-grade mid">Средне · 59</span>
           </div>
         </div>
         <p class="hint">* Отсчёт периодов начинается с утра — так человеку привычнее, чем делить сутки с ночи.</p>
@@ -663,7 +663,7 @@
           <span>Рыба</span><span>Прогноз</span><span>Баллы клёва</span>
         </div>
         <div class="species-grid">
-            <div class="species-row"><a class="fish-link" href="#ryba-sudak">Судак</a><span class="badge-good">Хорошо</span><span>62</span></div><div class="species-row"><a class="fish-link" href="#ryba-leshch">Лещ</a><span class="badge-mid">Средне</span><span>50</span></div><div class="species-row"><a class="fish-link" href="#ryba-okun">Окунь</a><span class="badge-mid">Средне</span><span>56</span></div><div class="species-row"><a class="fish-link" href="#ryba-shchuka">Щука</a><span class="badge-mid">Средне</span><span>58</span></div><div class="species-row"><a class="fish-link" href="#ryba-bersh">Берш</a><span class="badge-good">Хорошо</span><span>60</span></div><div class="species-row"><a class="fish-link" href="#ryba-plotva">Плотва</a><span class="badge-mid">Средне</span><span>54</span></div><div class="species-row"><a class="fish-link" href="#ryba-sazan">Сазан</a><span class="badge-none">Бесклёвье</span><span>9</span></div><div class="species-row"><a class="fish-link" href="#ryba-karas">Карась</a><span class="badge-none">Бесклёвье</span><span>10</span></div><div class="species-row"><a class="fish-link" href="#ryba-som">Сом</a><span class="badge-none">Бесклёвье</span><span>8</span></div><div class="species-row"><a class="fish-link" href="#ryba-zherekh">Жерех</a><span class="badge-bad">Слабо</span><span>20</span></div><div class="species-row"><a class="fish-link" href="#ryba-gustera">Густера</a><span class="badge-mid">Средне</span><span>52</span></div><div class="species-row"><a class="fish-link" href="#ryba-chekhon">Чехонь</a><span class="badge-mid">Средне</span><span>50</span></div>
+            <div class="species-row"><a class="fish-link" href="#ryba-bersh">Берш</a><span class="badge-mid">Средне</span><span>58</span></div><div class="species-row"><a class="fish-link" href="#ryba-chekhon">Чехонь</a><span class="badge-bad">Слабо</span><span>16</span></div><div class="species-row"><a class="fish-link" href="#ryba-gustera">Густера</a><span class="badge-mid">Средне</span><span>39</span></div><div class="species-row"><a class="fish-link" href="#ryba-karas">Карась</a><span class="badge-none">Бесклёвье</span><span>3</span></div><div class="species-row"><a class="fish-link" href="#ryba-leshch">Лещ</a><span class="badge-mid">Средне</span><span>45</span></div><div class="species-row"><a class="fish-link" href="#ryba-okun">Окунь</a><span class="badge-mid">Средне</span><span>59</span></div><div class="species-row"><a class="fish-link" href="#ryba-plotva">Плотва</a><span class="badge-mid">Средне</span><span>46</span></div><div class="species-row"><a class="fish-link" href="#ryba-sazan">Сазан</a><span class="badge-none">Бесклёвье</span><span>5</span></div><div class="species-row"><a class="fish-link" href="#ryba-shchuka">Щука</a><span class="badge-mid">Средне</span><span>51</span></div><div class="species-row"><a class="fish-link" href="#ryba-som">Сом</a><span class="badge-none">Бесклёвье</span><span>2</span></div><div class="species-row"><a class="fish-link" href="#ryba-sudak">Судак</a><span class="badge-good">Хорошо</span><span>62</span></div><div class="species-row"><a class="fish-link" href="#ryba-zherekh">Жерех</a><span class="badge-bad">Слабо</span><span>18</span></div>
         </div>
       </div>
       <p class="hint">* Показаны только рыбы, встречающиеся на Куйбышевском водохранилище и Волжском бассейне. <a href="#ryby">Подробно о видах рыб</a><br>* Баллы клёва — оценка от 0 до 100.</p></section>
@@ -673,59 +673,59 @@
       <!-- ======== День 6 ======== -->
       <section class="daycard" id="den-6">
         <nav class="daytabs" aria-label="Переход между днями">
-          <a class="tab" href="#den-1"><span>Чт</span><b>31</b></a>
-<a class="tab" href="#den-2"><span>Пт</span><b>1</b></a>
-<a class="tab wknd" href="#den-3"><span>Сб</span><b>2</b></a>
-<a class="tab wknd" href="#den-4"><span>Вс</span><b>3</b></a>
-<a class="tab" href="#den-5"><span>Пн</span><b>4</b></a>
-<a class="tab active" href="#den-6"><span>Вт</span><b>5</b></a>
-<a class="tab" href="#den-7"><span>Ср</span><b>6</b></a>
+          <a class="tab wknd" href="#den-1"><span>Сб</span><b>2</b></a>
+<a class="tab wknd" href="#den-2"><span>Вс</span><b>3</b></a>
+<a class="tab" href="#den-3"><span>Пн</span><b>4</b></a>
+<a class="tab" href="#den-4"><span>Вт</span><b>5</b></a>
+<a class="tab" href="#den-5"><span>Ср</span><b>6</b></a>
+<a class="tab active" href="#den-6"><span>Чт</span><b>7</b></a>
+<a class="tab" href="#den-7"><span>Пт</span><b>8</b></a>
 
         </nav>
-        <h2 class="daytitle">Прогноз клёва на 5 января</h2>
-        <div class="verdict"><span class="verdict-badge" data-v="good">Хорошо · 72</span><span class="verdict-note">предварительно</span></div>
+        <h2 class="daytitle">Прогноз клёва на 7 января</h2>
+        <div class="verdict"><span class="verdict-badge" data-v="mid">Средне · 54</span><span class="verdict-note">предварительно</span></div>
         <div class="day-text">
-          <p>Самый комфортный день периода: мягкая оттепель до -4 °C, стабильный столбик барометра и стопроцентная облачность без осадков. Клёв рыбы зимой в такие дни выходит на хороший уровень без резких сломов погоды и скачков давления. Смело бурите лунки на глубинах 6–8 метров, где подо льдом скапливается активная мирная рыба.</p>
-          <p><strong>Хищник. </strong>  Отличная погода для рыбалки на щуку: стабильный барометр и плотная облачность будят зубастую на мелководных поливах. Активность клёва судака уверенно смещается на поздний вечер при полном штиле.</p>
-          <p><strong>Мирная рыба. </strong>  Мягкая погода и ровное давление выводят плотву и леща на кормовые столы в 6–8 метрах без боязни шума на льду. Прикормка мотылём работает стабильно, рыба держится в толще воды над ямой.</p>
+          <p>Похолодание продолжается, давление снижается, а плотная облачность держится большую часть дня. Для зимней рыбалки выбирайте защищённые места и проверяйте клёв короткими сериями лунок.</p>
+          <p><strong>Хищник. </strong>  Судака и берша разумно проверять в сумерках, окуня — на участках с укрытиями. Активность хищной рыбы вероятнее в короткие вечерние выходы.</p>
+          <p><strong>Мирная рыба. </strong>  Плотва и лещ могут отзываться у дна, но понадобится поиск и деликатная снасть. Карась, сазан и сом остаются малоперспективными в глухозимье.</p>
         </div>
   <h3 class="grouptable-title">Погода для рыбалки</h3>
-            <div class="summary"><div class="summary-hero"><img class="wx-icon" src="/icons/lightmode_04.svg" alt="" width="56" height="56"><span class="hero-text"><span class="summary-temp summary-temp-range">-8...-4°</span><span class="summary-cond">Пасмурно</span></span></div><div class="summary-grid"><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_wind.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Ветер</span><span class="s-val">4 м/с</span><span class="s-unit">Южный</span></span></div><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_precip.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Осадки</span><span class="s-val">0</span><span class="s-unit">мм</span></span></div><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_twilight.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Св. день</span><span class="s-val">7 ч 24 мин</span><span class="s-unit">08:07...15:32</span></span></div><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_moon.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Луна</span><span class="s-val">7%</span><span class="s-unit">Убыв. серп</span></span></div></div></div>
-        <h3 class="grouptable-title">Плавное повышение • благоприятное давление для рыбалки, <span class="press-range">771...774 мм рт. ст.</span></h3>
-        <p class="chart-desc">Умеренный рост барометра (+3 мм рт. ст.) формирует благоприятное атмосферное давление для рыбалки. Подводные обитатели постепенно адаптируются и выходят на кормовые столы в утренние и дневные часы.</p>
-        <div class="pressure-chart"><canvas class="press-chart" data-values="768,
-769,
-771,
-772,
-773,
-774,
-774,
-772" data-times="00:00|08:00|16:00|24:00" data-labels="Пн, 4|
-Вт, 5|
-Ср, 6" role="img" aria-label="График давления"></canvas></div>
+            <div class="summary"><div class="summary-hero"><img class="wx-icon" src="/icons/lightmode_03d.svg" alt="" width="56" height="56"><span class="hero-text"><span class="summary-temp summary-temp-range">-13...-8°</span><span class="summary-cond">Облачно</span></span></div><div class="summary-grid"><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_wind.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Ветер</span><span class="s-val">2 м/с</span><span class="s-unit">Южный</span></span></div><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_precip.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Осадки</span><span class="s-val">0</span><span class="s-unit">мм</span></span></div><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_twilight.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Св. день</span><span class="s-val">7 ч 28 мин</span><span class="s-unit">08:06...15:34</span></span></div><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_moon.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Луна</span><span class="s-val">0%</span><span class="s-unit">Новолуние</span></span></div></div></div>
+        <h3 class="grouptable-title">Плавное снижение • комфортный фон для рыбалки, <span class="press-range">765...768 мм рт. ст.</span></h3>
+        <p class="chart-desc">Плавное понижение (-3 мм рт. ст. за сутки). Такое движение оживляет хищника на бровках, а мирная рыба продолжает кормиться в привычных горизонтах.</p>
+        <div class="pressure-chart"><canvas class="press-chart" data-values="773,
+770,
+768,
+767,
+765,
+765,
+765,
+766" data-times="00:00|08:00|16:00|24:00" data-labels="Ср, 6|
+Чт, 7|
+Пт, 8" role="img" aria-label="График давления"></canvas></div>
 
       <section class="periods">
         <h3 class="daytitle">Активность клёва по периодам</h3>
         <div class="period-list">
           <div class="period active">
             <div class="period-left"><span class="period-name">Утро</span><span class="period-sub">6:00–10:00</span></div>
-            <div class="period-details">Температура: -8°<br/>Ветер: 4 м/с, Южный<br/>Давление: 772 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
-            <span class="period-grade good">Хорошо · 68</span>
+            <div class="period-details">Температура: -12°<br/>Ветер: 2 м/с, Южный<br/>Давление: 767 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
+            <span class="period-grade mid">Средне · 53</span>
           </div>
           <div class="period">
             <div class="period-left"><span class="period-name">День</span><span class="period-sub">10:00–16:00</span></div>
-            <div class="period-details">Температура: -6°<br/>Ветер: 4 м/с, Южный<br/>Давление: 773 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
-            <span class="period-grade good">Хорошо · 72</span>
+            <div class="period-details">Температура: -9°<br/>Ветер: 2 м/с, Южный<br/>Давление: 766 мм рт. ст., Плавно снижается (-2 мм) — шанс на выход хищника</div>
+            <span class="period-grade none">Бесклёвье · 6</span>
           </div>
           <div class="period">
             <div class="period-left"><span class="period-name">Вечер</span><span class="period-sub">16:00–21:00</span></div>
-            <div class="period-details">Температура: -5°<br/>Ветер: 3 м/с, Южный<br/>Давление: 773 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
-            <span class="period-grade good">Хорошо · 74</span>
+            <div class="period-details">Температура: -10°<br/>Ветер: 2 м/с, Южный<br/>Давление: 765 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
+            <span class="period-grade mid">Средне · 55</span>
           </div>
           <div class="period">
             <div class="period-left"><span class="period-name">Ночь</span><span class="period-sub">21:00–6:00</span></div>
-            <div class="period-details">Температура: -4°<br/>Ветер: 2 м/с, Южный<br/>Давление: 774 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
-            <span class="period-grade good">Хорошо · 70</span>
+            <div class="period-details">Температура: -13°<br/>Ветер: 2 м/с, Южный<br/>Давление: 765 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
+            <span class="period-grade mid">Средне · 58</span>
           </div>
         </div>
         <p class="hint">* Отсчёт периодов начинается с утра — так человеку привычнее, чем делить сутки с ночи.</p>
@@ -737,7 +737,7 @@
           <span>Рыба</span><span>Прогноз</span><span>Баллы клёва</span>
         </div>
         <div class="species-grid">
-            <div class="species-row"><a class="fish-link" href="#ryba-sudak">Судак</a><span class="badge-good">Хорошо</span><span>76</span></div><div class="species-row"><a class="fish-link" href="#ryba-leshch">Лещ</a><span class="badge-good">Хорошо</span><span>68</span></div><div class="species-row"><a class="fish-link" href="#ryba-okun">Окунь</a><span class="badge-good">Хорошо</span><span>72</span></div><div class="species-row"><a class="fish-link" href="#ryba-shchuka">Щука</a><span class="badge-good">Хорошо</span><span>74</span></div><div class="species-row"><a class="fish-link" href="#ryba-bersh">Берш</a><span class="badge-good">Хорошо</span><span>73</span></div><div class="species-row"><a class="fish-link" href="#ryba-plotva">Плотва</a><span class="badge-good">Хорошо</span><span>70</span></div><div class="species-row"><a class="fish-link" href="#ryba-sazan">Сазан</a><span class="badge-none">Бесклёвье</span><span>10</span></div><div class="species-row"><a class="fish-link" href="#ryba-karas">Карась</a><span class="badge-none">Бесклёвье</span><span>11</span></div><div class="species-row"><a class="fish-link" href="#ryba-som">Сом</a><span class="badge-none">Бесклёвье</span><span>9</span></div><div class="species-row"><a class="fish-link" href="#ryba-zherekh">Жерех</a><span class="badge-bad">Слабо</span><span>24</span></div><div class="species-row"><a class="fish-link" href="#ryba-gustera">Густера</a><span class="badge-good">Хорошо</span><span>66</span></div><div class="species-row"><a class="fish-link" href="#ryba-chekhon">Чехонь</a><span class="badge-good">Хорошо</span><span>64</span></div>
+            <div class="species-row"><a class="fish-link" href="#ryba-bersh">Берш</a><span class="badge-mid">Средне</span><span>57</span></div><div class="species-row"><a class="fish-link" href="#ryba-chekhon">Чехонь</a><span class="badge-bad">Слабо</span><span>15</span></div><div class="species-row"><a class="fish-link" href="#ryba-gustera">Густера</a><span class="badge-mid">Средне</span><span>37</span></div><div class="species-row"><a class="fish-link" href="#ryba-karas">Карась</a><span class="badge-none">Бесклёвье</span><span>3</span></div><div class="species-row"><a class="fish-link" href="#ryba-leshch">Лещ</a><span class="badge-mid">Средне</span><span>43</span></div><div class="species-row"><a class="fish-link" href="#ryba-okun">Окунь</a><span class="badge-mid">Средне</span><span>58</span></div><div class="species-row"><a class="fish-link" href="#ryba-plotva">Плотва</a><span class="badge-mid">Средне</span><span>45</span></div><div class="species-row"><a class="fish-link" href="#ryba-sazan">Сазан</a><span class="badge-none">Бесклёвье</span><span>5</span></div><div class="species-row"><a class="fish-link" href="#ryba-shchuka">Щука</a><span class="badge-mid">Средне</span><span>49</span></div><div class="species-row"><a class="fish-link" href="#ryba-som">Сом</a><span class="badge-none">Бесклёвье</span><span>2</span></div><div class="species-row"><a class="fish-link" href="#ryba-sudak">Судак</a><span class="badge-good">Хорошо</span><span>60</span></div><div class="species-row"><a class="fish-link" href="#ryba-zherekh">Жерех</a><span class="badge-bad">Слабо</span><span>17</span></div>
         </div>
       </div>
       <p class="hint">* Показаны только рыбы, встречающиеся на Куйбышевском водохранилище и Волжском бассейне. <a href="#ryby">Подробно о видах рыб</a><br>* Баллы клёва — оценка от 0 до 100.</p></section>
@@ -747,59 +747,59 @@
       <!-- ======== День 7 ======== -->
       <section class="daycard" id="den-7">
         <nav class="daytabs" aria-label="Переход между днями">
-          <a class="tab" href="#den-1"><span>Чт</span><b>31</b></a>
-<a class="tab" href="#den-2"><span>Пт</span><b>1</b></a>
-<a class="tab wknd" href="#den-3"><span>Сб</span><b>2</b></a>
-<a class="tab wknd" href="#den-4"><span>Вс</span><b>3</b></a>
-<a class="tab" href="#den-5"><span>Пн</span><b>4</b></a>
-<a class="tab" href="#den-6"><span>Вт</span><b>5</b></a>
-<a class="tab active" href="#den-7"><span>Ср</span><b>6</b></a>
+          <a class="tab wknd" href="#den-1"><span>Сб</span><b>2</b></a>
+<a class="tab wknd" href="#den-2"><span>Вс</span><b>3</b></a>
+<a class="tab" href="#den-3"><span>Пн</span><b>4</b></a>
+<a class="tab" href="#den-4"><span>Вт</span><b>5</b></a>
+<a class="tab" href="#den-5"><span>Ср</span><b>6</b></a>
+<a class="tab" href="#den-6"><span>Чт</span><b>7</b></a>
+<a class="tab active" href="#den-7"><span>Пт</span><b>8</b></a>
 
         </nav>
-        <h2 class="daytitle">Прогноз клёва на 6 января</h2>
-        <div class="verdict"><span class="verdict-badge" data-v="good">Хорошо · 70</span><span class="verdict-note">предварительно</span></div>
+        <h2 class="daytitle">Прогноз клёва на 8 января</h2>
+        <div class="verdict"><span class="verdict-badge" data-v="good">Хорошо · 61</span><span class="verdict-note">предварительно</span></div>
         <div class="day-text">
-          <p>Погода для рыбалки остаётся благоприятной: лёгкий юго-восточный ветер, стабильное высокое давление и постепенное прояснение к ночи. Температура подо льдом стабилизируется, что выводит густеру и плотву на кормовые столы на слабом течении. Ночью под чистым морозным небом активизируется судак, выходя на ракушечник.</p>
-          <p><strong>Хищник. </strong>  Ночной судак уверенно выходит на ракушечник под ясным небом, когда стихает дневной ветер. Днём окунь и берш стабильно ловятся на мормышку с подсадкой тюльки в полводы.</p>
-          <p><strong>Мирная рыба. </strong>  Стабильный кислородный режим и лёгкое похолодание к ночи удерживают леща на ямах без миграций. Густера и плотва активно кормятся в обед на слабом течении, не пугаясь прозрачного льда.</p>
+          <p>Давление выравнивается, мороз остаётся умеренным, но к вечеру ветер усиливается. Прогноз клёва рыбы на сегодня благоприятнее в спокойные утренние часы; на водохранилище учитывайте перемены ветра и состояние льда.</p>
+          <p><strong>Хищник. </strong>  Судак, берш и окунь перспективнее на рассвете и в сумерках. Для щуки выбирайте защищённые участки и соблюдайте осторожность на льду.</p>
+          <p><strong>Мирная рыба. </strong>  Плотву и леща ищите на глубине утром, применяя тонкую оснастку и небольшую порцию прикормки. Ветер во второй половине дня может осложнить ловлю на открытом льду.</p>
         </div>
   <h3 class="grouptable-title">Погода для рыбалки</h3>
-            <div class="summary"><div class="summary-hero"><img class="wx-icon" src="/icons/lightmode_04.svg" alt="" width="56" height="56"><span class="hero-text"><span class="summary-temp summary-temp-range">-8...-4°</span><span class="summary-cond">Пасмурно</span></span></div><div class="summary-grid"><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_wind.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Ветер</span><span class="s-val">2 м/с</span><span class="s-unit">Южный</span></span></div><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_precip.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Осадки</span><span class="s-val">0</span><span class="s-unit">мм</span></span></div><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_twilight.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Св. день</span><span class="s-val">7 ч 26 мин</span><span class="s-unit">08:07...15:33</span></span></div><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_moon.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Луна</span><span class="s-val">2%</span><span class="s-unit">Убыв. серп</span></span></div></div></div>
-        <h3 class="grouptable-title">Плавное снижение • нормальное давление для рыбалки, <span class="press-range">774...772 мм рт. ст.</span></h3>
-        <p class="chart-desc">Наблюдается умеренное понижение давления для рыбалки (-2 мм рт. ст.). Такой фон часто оживляет хищную рыбу на бровках и русле, а белая рыба продолжает кормиться в привычных горизонтах.</p>
-        <div class="pressure-chart"><canvas class="press-chart" data-values="772,
-773,
-774,
-774,
-772,
-772,
-771,
-770" data-times="00:00|08:00|16:00|24:00" data-labels="Вт, 5|
-Ср, 6|
-Чт, 7" role="img" aria-label="График давления"></canvas></div>
+            <div class="summary"><div class="summary-hero"><img class="wx-icon" src="/icons/lightmode_01d.svg" alt="" width="56" height="56"><span class="hero-text"><span class="summary-temp summary-temp-range">-17...-11°</span><span class="summary-cond">Ясно</span></span></div><div class="summary-grid"><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_wind.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Ветер</span><span class="s-val">1 м/с</span><span class="s-unit">Ю-Восточный</span></span></div><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_precip.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Осадки</span><span class="s-val">0</span><span class="s-unit">мм</span></span></div><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_twilight.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Св. день</span><span class="s-val">7 ч 30 мин</span><span class="s-unit">08:06...15:36</span></span></div><div class="summary-item"><span class="s-ico"><img class="s-ico-img" src="/icons/ic_moon.svg?v=2" alt="" loading="lazy"></span><span class="s-text"><span class="s-label">Луна</span><span class="s-val">0%</span><span class="s-unit">Новолуние</span></span></div></div></div>
+        <h3 class="grouptable-title">Оптимальное давление для рыбалки • стабильно, <span class="press-range">765...766 мм рт. ст.</span></h3>
+        <p class="chart-desc">Ровный барический фон (765 мм рт. ст.) без скачков делает клёв мирной и хищной рыбы максимально стабильным и предсказуемым.</p>
+        <div class="pressure-chart"><canvas class="press-chart" data-values="767,
+765,
+765,
+765,
+766,
+765,
+765,
+763" data-times="00:00|08:00|16:00|24:00" data-labels="Чт, 7|
+Пт, 8|
+Сб, 9" role="img" aria-label="График давления"></canvas></div>
 
       <section class="periods">
         <h3 class="daytitle">Активность клёва по периодам</h3>
         <div class="period-list">
           <div class="period active">
             <div class="period-left"><span class="period-name">Утро</span><span class="period-sub">6:00–10:00</span></div>
-            <div class="period-details">Температура: -4°<br/>Ветер: 2 м/с, Южный<br/>Давление: 774 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
-            <span class="period-grade good">Хорошо · 66</span>
+            <div class="period-details">Температура: -14°<br/>Ветер: 1 м/с, Южный<br/>Давление: 765 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
+            <span class="period-grade good">Хорошо · 61</span>
           </div>
           <div class="period">
             <div class="period-left"><span class="period-name">День</span><span class="period-sub">10:00–16:00</span></div>
-            <div class="period-details">Температура: -5°<br/>Ветер: 3 м/с, Южный<br/>Давление: 773 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
-            <span class="period-grade good">Хорошо · 70</span>
+            <div class="period-details">Температура: -11°<br/>Ветер: 2 м/с, Ю-Восточный<br/>Давление: 766 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
+            <span class="period-grade none">Бесклёвье · 7</span>
           </div>
           <div class="period">
             <div class="period-left"><span class="period-name">Вечер</span><span class="period-sub">16:00–21:00</span></div>
-            <div class="period-details">Температура: -6°<br/>Ветер: 2 м/с, Южный<br/>Давление: 772 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
-            <span class="period-grade good">Хорошо · 72</span>
+            <div class="period-details">Температура: -13°<br/>Ветер: 1 м/с, С-Восточный<br/>Давление: 766 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
+            <span class="period-grade good">Хорошо · 60</span>
           </div>
           <div class="period">
             <div class="period-left"><span class="period-name">Ночь</span><span class="period-sub">21:00–6:00</span></div>
-            <div class="period-details">Температура: -9°<br/>Ветер: 1 м/с, Южный<br/>Давление: 771 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
-            <span class="period-grade good">Хорошо · 74</span>
+            <div class="period-details">Температура: -17°<br/>Ветер: 1 м/с, Восточный<br/>Давление: 765 мм рт. ст., Давление стабильное — благоприятно для клёва</div>
+            <span class="period-grade good">Хорошо · 62</span>
           </div>
         </div>
         <p class="hint">* Отсчёт периодов начинается с утра — так человеку привычнее, чем делить сутки с ночи.</p>
@@ -811,7 +811,7 @@
           <span>Рыба</span><span>Прогноз</span><span>Баллы клёва</span>
         </div>
         <div class="species-grid">
-            <div class="species-row"><a class="fish-link" href="#ryba-sudak">Судак</a><span class="badge-good">Хорошо</span><span>78</span></div><div class="species-row"><a class="fish-link" href="#ryba-leshch">Лещ</a><span class="badge-good">Хорошо</span><span>66</span></div><div class="species-row"><a class="fish-link" href="#ryba-okun">Окунь</a><span class="badge-good">Хорошо</span><span>70</span></div><div class="species-row"><a class="fish-link" href="#ryba-shchuka">Щука</a><span class="badge-good">Хорошо</span><span>68</span></div><div class="species-row"><a class="fish-link" href="#ryba-bersh">Берш</a><span class="badge-good">Хорошо</span><span>74</span></div><div class="species-row"><a class="fish-link" href="#ryba-plotva">Плотва</a><span class="badge-good">Хорошо</span><span>68</span></div><div class="species-row"><a class="fish-link" href="#ryba-sazan">Сазан</a><span class="badge-none">Бесклёвье</span><span>10</span></div><div class="species-row"><a class="fish-link" href="#ryba-karas">Карась</a><span class="badge-none">Бесклёвье</span><span>11</span></div><div class="species-row"><a class="fish-link" href="#ryba-som">Сом</a><span class="badge-none">Бесклёвье</span><span>9</span></div><div class="species-row"><a class="fish-link" href="#ryba-zherekh">Жерех</a><span class="badge-bad">Слабо</span><span>22</span></div><div class="species-row"><a class="fish-link" href="#ryba-gustera">Густера</a><span class="badge-good">Хорошо</span><span>64</span></div><div class="species-row"><a class="fish-link" href="#ryba-chekhon">Чехонь</a><span class="badge-good">Хорошо</span><span>62</span></div>
+            <div class="species-row"><a class="fish-link" href="#ryba-bersh">Берш</a><span class="badge-good">Хорошо</span><span>60</span></div><div class="species-row"><a class="fish-link" href="#ryba-chekhon">Чехонь</a><span class="badge-bad">Слабо</span><span>17</span></div><div class="species-row"><a class="fish-link" href="#ryba-gustera">Густера</a><span class="badge-mid">Средне</span><span>40</span></div><div class="species-row"><a class="fish-link" href="#ryba-karas">Карась</a><span class="badge-none">Бесклёвье</span><span>3</span></div><div class="species-row"><a class="fish-link" href="#ryba-leshch">Лещ</a><span class="badge-mid">Средне</span><span>47</span></div><div class="species-row"><a class="fish-link" href="#ryba-okun">Окунь</a><span class="badge-good">Хорошо</span><span>61</span></div><div class="species-row"><a class="fish-link" href="#ryba-plotva">Плотва</a><span class="badge-mid">Средне</span><span>49</span></div><div class="species-row"><a class="fish-link" href="#ryba-sazan">Сазан</a><span class="badge-none">Бесклёвье</span><span>5</span></div><div class="species-row"><a class="fish-link" href="#ryba-shchuka">Щука</a><span class="badge-mid">Средне</span><span>52</span></div><div class="species-row"><a class="fish-link" href="#ryba-som">Сом</a><span class="badge-none">Бесклёвье</span><span>2</span></div><div class="species-row"><a class="fish-link" href="#ryba-sudak">Судак</a><span class="badge-good">Хорошо</span><span>64</span></div><div class="species-row"><a class="fish-link" href="#ryba-zherekh">Жерех</a><span class="badge-bad">Слабо</span><span>19</span></div>
         </div>
       </div>
       <p class="hint">* Показаны только рыбы, встречающиеся на Куйбышевском водохранилище и Волжском бассейне. <a href="#ryby">Подробно о видах рыб</a><br>* Баллы клёва — оценка от 0 до 100.</p></section>
@@ -931,7 +931,7 @@
   </div>
 </div>
 
-<script src="/assets/app.js?v=12"></script>
+<script src="/assets/app.js?v=13"></script>
 
 </body>
 </html>

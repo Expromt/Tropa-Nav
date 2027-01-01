@@ -74,11 +74,20 @@
     var timesRaw = cv.getAttribute('data-times');
     var timeLbl = timesRaw !== null ? timesRaw.split('|').map(function(s){ return s.trim(); }) : ['00:00','08:00','16:00','24:00'];
     if (timeLbl.length !== 4 || timeLbl.some(function(s){ return !s || s.indexOf('_____') !== -1; })) return;
-    var vmin=Math.floor(Math.min.apply(null,vals));
-    var vmax=Math.ceil(Math.max.apply(null,vals));
-    if(vmax===vmin) vmax=vmin+2;
-    var ylo=Math.floor(vmin/10)*10, yhi=Math.ceil(vmax/10)*10;
-    if(yhi-ylo<20){ yhi=yhi+10; if(ylo-10>=700) ylo=ylo-10; }
+    var valsMin=Math.min.apply(null,vals);
+    var valsMax=Math.max.apply(null,vals);
+    var valsSpan=valsMax-valsMin;
+    var valsPad=valsSpan===0 ? 1 : (valsSpan===1 ? 0.5 : Math.max(1, Math.ceil(valsSpan*0.25)));
+    var ylo=valsMin-valsPad;
+    var yhi=valsMax+valsPad;
+    if(yhi<=ylo) yhi=ylo+2;
+    var yRange=yhi-ylo;
+    var tickStep=1;
+    var stepCandidates=[1,2,5,10,20,40,80];
+    for(var si=0;si<stepCandidates.length;si++){
+      tickStep=stepCandidates[si];
+      if(tickStep>=yRange/6) break;
+    }
     var dpr=window.devicePixelRatio||1;
     var w=cv.clientWidth||360, h=cv.clientHeight||180;
     cv.width=w*dpr; cv.height=h*dpr;
@@ -91,7 +100,8 @@
     function Y(v){ return padT + plotH*(1-(v-ylo)/(yhi-ylo)); }
     // сетка горизонтальная + вертикальные подписи шкалы, прижатые к графику
     ctx.strokeStyle='rgba(115,80,34,0.12)'; ctx.lineWidth=1;
-    for(var g=yhi; g>=ylo; g-=10){
+    var firstTick=Math.ceil(ylo/tickStep)*tickStep;
+    for(var g=firstTick; g<=yhi+1e-6; g+=tickStep){
       var gy=Math.round(Y(g));
       ctx.beginPath(); ctx.moveTo(X(0),gy); ctx.lineTo(X(vals.length-1),gy); ctx.stroke();
       // вертикальная цифра (поворот 90°), прижата к графику
@@ -99,7 +109,7 @@
       ctx.translate(padL-7, gy);
       ctx.rotate(-Math.PI/2);
       ctx.font='400 10px Manrope, sans-serif'; ctx.fillStyle='#7c7060'; ctx.textAlign='center';
-      ctx.fillText(String(g), 0, 0);
+      ctx.fillText(String(Math.round(g)), 0, 0);
       ctx.restore();
     }
     // вертикальные сетки времени
